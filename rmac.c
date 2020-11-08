@@ -53,7 +53,7 @@ char * cmdlnexec;				// Executable name, pointer to ARGV[0]
 char searchpatha[512] = { 0 };	// Buffer to hold searchpath when specified
 char * searchpath = NULL;		// Search path for include files
 char defname[] = "noname.o";	// Default output filename
-int optim_flags[OPT_COUNT];		// Specific optimisations on/off matrix
+int optim_flags[OPT_COUNT_ALL];	// Specific optimisations on/off matrix
 int activecpu = CPU_68000;		// Active 68k CPU (68000 by default)
 int activefpu = FPU_NONE;		// Active FPU (none by default)
 int org68k_active = 0;			// .org switch for 68k (only with RAW output format)
