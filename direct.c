@@ -1137,6 +1137,7 @@ int d_ds(WORD siz)
 	DEBUG { printf("Directive: .ds.[size] = %u, sloc = $%X\n", siz, sloc); }
 
 	uint64_t eval;
+    WORD eattr;
 
 	if ((cursect & (M6502 | M56KPXYL)) == 0)
 	{
@@ -1144,9 +1145,9 @@ int d_ds(WORD siz)
 			auto_even();
 	}
 
-	if (abs_expr(&eval) != OK)
-		return 0;
-
+	if (expr(exprbuf, &eval, &eattr, NULL) < 0)
+		return ERROR;
+	
 	// Check to see if the value being passed in is negative (who the hell does
 	// that?--nobody does; it's the code gremlins, or rum, what does it)
 	// N.B.: Since 'eval' is of type uint64_t, if it goes negative, it will
