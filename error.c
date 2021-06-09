@@ -127,7 +127,8 @@ int error(const char * text, ...)
 
 			filename = fr->frec_name;
 
-			sprintf(buf1, "%s %d: Error: %s\n", filename, cur_inobj->inobj.imacro->im_macro->lineList->lineno, buf);
+			sprintf(buf1, "%s %d: Error: %s\nCalled from: %s %d\n", filename, cur_inobj->inobj.imacro->im_macro->lineList->lineno, buf,
+			curfname, curlineno);
 		}
 			break;
 		case SRC_IREPT:
