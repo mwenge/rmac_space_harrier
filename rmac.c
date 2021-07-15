@@ -29,7 +29,6 @@ int list_flag;					// "-l" listing flag on command line
 int list_pag = 1;				// Enable listing pagination by default
 int verb_flag;					// Be verbose about what's going on
 int m6502;						// 1, assembling 6502 code
-int as68_flag;					// as68 kludge mode
 int glob_flag;					// Assume undefined symbols are global
 int lsym_flag;					// Include local symbols in object file
 int optim_warn_flag;			// Warn about possible short branches
@@ -301,7 +300,6 @@ int Process(int argc, char ** argv)
 	listing = 0;					// Initialize listing level
 	list_flag = 0;					// Initialize listing flag
 	verb_flag = perm_verb_flag;		// Initialize verbose flag
-	as68_flag = 0;					// Initialize as68 kludge mode
 	glob_flag = 0;					// Initialize .globl flag
 	optim_warn_flag = 0;			// Initialize short branch flag
 	debug = 0;						// Initialize debug flag
