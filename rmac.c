@@ -775,11 +775,8 @@ int main(int argc, char ** argv)
 	perm_verb_flag = 0;				// Clobber "permanent" verbose flag
 	legacy_flag = 1;				// Default is legacy mode on (:-P)
 
-	// Set legacy optimisation flags to on and everything else to off
+	// Set all optimisation flags to off
 	memset(optim_flags, 0, OPT_COUNT * sizeof(int));
-	optim_flags[OPT_ABS_SHORT] =
-		optim_flags[OPT_MOVEL_MOVEQ] =
-		optim_flags[OPT_BSR_BCC_S] = 1;
 
 	cmdlnexec = argv[0];			// Obtain executable name
 	endian = GetEndianess();		// Get processor endianess
