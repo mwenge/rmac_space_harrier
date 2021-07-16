@@ -295,9 +295,11 @@ enum
 	OPT_CLR_DX        = 7,
 	OPT_ADDA_ADDQ     = 8,
 	OPT_ADDA_LEA      = 9,
+	OPT_56K_SHORT	  = 10,
+	OPT_56K_AUTO_LONG = 11,
 	OPT_COUNT,                  // Dummy, used to count number of optimisation switches
     // These will be unaffected by "Oall"
-	OPT_PC_RELATIVE   = 11,		// Enforce PC relative
+	OPT_PC_RELATIVE   = 30,		// Enforce PC relative
     OPT_COUNT_ALL               // Dummy, used to count all switches
 };
 

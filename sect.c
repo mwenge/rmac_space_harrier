@@ -463,7 +463,7 @@ int ResolveFixups(int sno)
 
 			if ((CHECK_OPTS(OPT_PC_RELATIVE)) && (eattr & (DEFINED | REFERENCED | EQUATED)) == (DEFINED | REFERENCED))
 			{
-				error("relocation not allowed when o10 is enabled");
+				error("relocation not allowed when o30 is enabled");
 				continue;
 			}
 		}
@@ -475,7 +475,7 @@ int ResolveFixups(int sno)
 
 			if ((CHECK_OPTS(OPT_PC_RELATIVE)) && (eattr & (DEFINED | REFERENCED | EQUATED)) == (DEFINED | REFERENCED))
 			{
-				error("relocation not allowed when o10 is enabled");
+				error("relocation not allowed when o30 is enabled");
 				continue;
 			}
 
@@ -589,7 +589,7 @@ int ResolveFixups(int sno)
 					*locp = 0x71;
 
 					if (optim_warn_flag)
-						warn("bra.s with zero offset converted to NOP");
+						warn("o6: bra.s with zero offset converted to NOP");
 
 					continue;
 				}
