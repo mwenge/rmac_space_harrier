@@ -645,8 +645,7 @@ allright:
 					}
 
 					lseek(fd, pos, SEEK_SET);
-					size -= pos;
-					if ((int64_t)size < 0)
+					if ((int64_t)(size - pos) < 0)
 					{
 						return error("requested incbin size out of range");
 					}
