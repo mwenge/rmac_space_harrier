@@ -467,15 +467,15 @@ int expr(TOKEN * otk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 //				return ERROR;
 			}
 
-			// Check register bank usage
-			if (symbol->sattre & EQUATEDREG)
-			{
-				if ((regbank == BANK_0) && (symbol->sattre & BANK_1) && !altbankok)
-					warn("equated symbol '%s' cannot be used in register bank 0", symbol->sname);
-
-				if ((regbank == BANK_1) && (symbol->sattre & BANK_0) && !altbankok)
-					warn("equated symbol '%s' cannot be used in register bank 1", symbol->sname);
-			}
+			// Check register bank usage (moved to EvaluateRegisterFromTokenStream()))
+			//if (symbol->sattre & EQUATEDREG)
+			//{
+			//	if ((regbank == BANK_0) && (symbol->sattre & BANK_1) && !altbankok)
+			//		warn("equated symbol '%s' cannot be used in register bank 0", symbol->sname);
+			//
+			//	if ((regbank == BANK_1) && (symbol->sattre & BANK_0) && !altbankok)
+			//		warn("equated symbol '%s' cannot be used in register bank 1", symbol->sname);
+			//}
 
 			*evalTokenBuffer.u32++ = SYMBOL;
 #if 0

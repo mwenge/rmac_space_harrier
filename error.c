@@ -20,6 +20,7 @@ char * interror_msg[] = {
 	"Can't find generated code in section",		// Error #6
 	"Fixup (loc) out of range"					// Error #7
 	"Absolute top filename found"				// Error #8
+	""
 };
 
 // Exported variables
