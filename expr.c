@@ -494,13 +494,8 @@ be converted from a linked list into an array).
 			*a_value = (symbol->sattr & DEFINED ? symbol->svalue : 0);
 			*a_attr = (WORD)(symbol->sattr & ~GLOBAL);
 
-/*
-All that extra crap that was put into the svalue when doing the equr stuff is
-thrown away right here. What the hell is it for?
-*/
 			if (symbol->sattre & EQUATEDREG)
 			{
-				*a_value &= 0x1F;
 				*a_attr |= RISCREG; // Mark it as a register, 'cause it is
 				*a_esym = symbol;
 			}
