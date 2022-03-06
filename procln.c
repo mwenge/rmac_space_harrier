@@ -435,62 +435,72 @@ corresponding register bool to true. Whenever it's undef'ed, set it to false.
 When checking to see if it's already been equated, issue a warning.
 */
 
-			// Check for register to equate to
-			if ((*tok >= KW_R0) && (*tok <= KW_R31))
+			if (rgpu || rdsp)
 			{
-//				sy->sattre  = EQUATEDREG | RISCSYM;	// Mark as equated register
-				sy->sattre  = EQUATEDREG;	// Mark as equated register
-				riscreg = (*tok);
-
-				// Default is current state of "regbank"
-				registerbank = regbank;
-
-				// Check for ",<bank #>" override notation
-				if ((tok[1] == ',') && (tok[2] == CONST))
+				// GPU/DSP architectures need some special TLC for now
+				// Check for register to equate to
+				if ((*tok >= KW_R0) && (*tok <= KW_R31))
 				{
-					// Advance token pointer to the constant
-					tok += 3;
+					//				sy->sattre  = EQUATEDREG | RISCSYM;	// Mark as equated register
+					sy->sattre = EQUATEDREG;	// Mark as equated register
+					riscreg = *tok;
 
-					// Anything other than a 0 or a 1 will result in "No Bank"
-					if (*(uint64_t *)tok == 0)
-						registerbank = BANK_0;
-					else if (*(uint64_t *)tok == 1)
-						registerbank = BANK_1;
+					// Default is current state of "regbank"
+					registerbank = regbank;
 
-					// Advance half-way through the 64-bit const.
-					// The code below, expecting a regular token,
-					// will advance past the second half.
+					// Check for ",<bank #>" override notation
+					if ((tok[1] == ',') && (tok[2] == CONST))
+					{
+						// Advance token pointer to the constant
+						tok += 3;
+
+						// Anything other than a 0 or a 1 will result in "No Bank"
+						if (*(uint64_t*)tok == 0)
+							registerbank = BANK_0;
+						else if (*(uint64_t*)tok == 1)
+							registerbank = BANK_1;
+
+						// Advance half-way through the 64-bit const.
+						// The code below, expecting a regular token,
+						// will advance past the second half.
+						tok++;
+					}
+
+					sy->sattre |= registerbank;	// Store register bank
+					eattr = ABS | DEFINED | GLOBAL;
+					eval = riscreg;
 					tok++;
 				}
+				// Checking for a register symbol
+				else if (tok[0] == SYMBOL)
+				{
+					sy2 = lookup(string[tok[1]], LABEL, j);
 
-				sy->sattre |= registerbank;	// Store register bank
-				eattr = ABS | DEFINED | GLOBAL;
-				eval = riscreg;
-				tok++;
-			}
-			// Checking for a register symbol
-			else if (tok[0] == SYMBOL)
-			{
-				sy2 = lookup(string[tok[1]], LABEL, j);
-
-				// Make sure symbol is a valid equreg
-				if (!sy2 || !(sy2->sattre & EQUATEDREG))
+					// Make sure symbol is a valid equreg
+					if (!sy2 || !(sy2->sattre & EQUATEDREG))
+					{
+						error("invalid GPU/DSP .equr/.regequ definition");
+						goto loop;
+					}
+					else
+					{
+						eattr = ABS | DEFINED | GLOBAL;	// Copy symbol's attributes
+						sy->sattre = sy2->sattre;
+						eval = (sy2->svalue & 0xFFFFF0FF);
+						tok += 2;
+					}
+				}
+				else
 				{
 					error("invalid GPU/DSP .equr/.regequ definition");
 					goto loop;
 				}
-				else
-				{
-					eattr = ABS | DEFINED | GLOBAL;	// Copy symbols attributes
-					sy->sattre = sy2->sattre;
-					eval = (sy2->svalue & 0xFFFFF0FF);
-					tok += 2;
-				}
 			}
 			else
 			{
-				error("invalid GPU/DSP .equr/.regequ definition");
-				goto loop;
+				sy->sattre = EQUATEDREG;	// Mark as equated register
+				riscreg = *tok;
+				tok++;
 			}
 		}
 		else if (equtyp == REG)
