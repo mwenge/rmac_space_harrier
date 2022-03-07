@@ -20,6 +20,7 @@
 #include "token.h"
 #define DEF_KW
 #include "kwtab.h"
+#undef DEF_KW
 
 // Function prototypes
 void MakeSection(int, uint16_t);

@@ -45,7 +45,7 @@
 #define DEQUALS         'g'			// ==
 #define SET             0x95		// Set
 #define REG             'R'			// Reg
-#define EQUREG          0x94		// equreg
+#define EQUREG          'U'			// equreg (must be synchronised with the equate in kw.tab)
 #define CCDEF           0xB7		// ccdef
 #define DCOLON          'h'			// ::
 #define GE              'i'			// >=

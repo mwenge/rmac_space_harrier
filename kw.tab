@@ -73,14 +73,14 @@ fp7     231
 equ	61
 .reg    82
 reg     82
-.equr  148
-equr   148
+.equr  85
+equr   85
+.regequ  85
+regequ   85
 .equrundef  50
 equrundef   50
 .regundef   50
 regundef 50
-.regequ  148
-regequ   148
 set	149
 
 r0	151
