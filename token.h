@@ -30,7 +30,7 @@
 #define TOKBUFSIZE      4096		// Size of token-line buffer
 #define QUANTUM         4096L		// # bytes to eat at a time from a file
 #define LNBUFSIZ        (QUANTUM*2)	// Size of file's buffer
-#define KWSIZE          7			// Maximum size of keyword in kwtab.h
+#define KWSIZE          10			// Maximum size of keyword in kwtab.h
 
 // (Normally) non-printable tokens
 #define COLON           ':'			// : (grumble: GNUmacs hates ':')

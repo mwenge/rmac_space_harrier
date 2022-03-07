@@ -75,6 +75,10 @@ equ	61
 reg     82
 .equr  148
 equr   148
+.equrundef  50
+equrundef   50
+.regundef   50
+regundef 50
 .regequ  148
 regequ   148
 set	149

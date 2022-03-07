@@ -39,7 +39,6 @@
 	#define STRINGIZE(x) STRINGIZE_HELPER(x)
 	#define WARNING(desc) __pragma(message(__FILE__ "(" STRINGIZE(__LINE__) ") : Warning: " #desc))
 	#define inline __inline
-
 	// usage:
 	// WARNING(FIXME: Code removed because...)
 
@@ -158,6 +157,17 @@
 #include <inttypes.h>
 #include <dirent.h>
 #include "symbol.h"
+
+#if defined(WIN32) || defined(WIN64)
+// Ever since Visual Studio... 2017? 2019? the following constants come defined in the
+// platform SDK, which leads to endless warnings from the compiler. So let's just
+// put the pacifier on and undef them, sheesh! (No, we won't rename the defines,
+// we've been here since 1986, Visual Studio wasn't even a glimpse in the milkman's eyes,
+// if you catch my drift)
+#undef CONST
+#undef ERROR
+#undef TEXT
+#endif
 
 #define BYTE         uint8_t
 #define WORD         uint16_t
