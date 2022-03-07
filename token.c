@@ -1199,6 +1199,7 @@ DEBUG { printf("TokenizeLine: Calling fpop() from SRC_IFILE...\n"); }
 			case 119:   // macdef
 			case 120:   // time
 			case 121:   // date
+			case KW_FILESIZE: // filesize
 				j = -1;
 			}
 			
