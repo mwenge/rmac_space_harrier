@@ -536,7 +536,7 @@ int d_equrundef(void)
 		{
 			// Reset the attributes of this symbol...
 			regname->sattr = 0;
-			regname->sattre &= ~(EQUATEDREG | BANK_0 | BANK_1);
+			regname->sattre &= ~EQUATEDREG;
 			regname->sattre |= UNDEF_EQUR;
 		}
 
@@ -701,16 +701,16 @@ allright:
 //
 int d_regbank0(void)
 {
-	// Set active register bank zero
-	regbank = BANK_0;
+	// Deprecated, it's not as if this did anything useful, ever
+	warn("regbank0 ignored");
 	return 0;
 }
 
 
 int d_regbank1(void)
 {
-	// Set active register bank one
-	regbank = BANK_1;
+	// Deprecated, it's not as if this did anything useful, ever
+	warn("regbank1 ignored");
 	return 0;
 }
 
@@ -1965,7 +1965,6 @@ int d_gpu(void)
 	rdsp = 0;			// Unset DSP assembly
 	robjproc = 0;		// Unset OP assembly
 	dsp56001 = 0;		// Unset 56001 assembly
-	regbank = BANK_N;	// Set no default register bank
 	return 0;
 }
 
@@ -1992,7 +1991,6 @@ int d_dsp(void)
 	rgpu = 0;			// Unset GPU assembly
 	robjproc = 0;		// Unset OP assembly
 	dsp56001 = 0;		// Unset 56001 assembly
-	regbank = BANK_N;	// Set no default register bank
 	return 0;
 }
 

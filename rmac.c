@@ -43,7 +43,6 @@ int rgpu, rdsp;					// Assembling Jaguar GPU or DSP code
 int robjproc;					// Assembling Jaguar Object Processor code
 int dsp56001;					// Assembling DSP 56001 code
 int list_fd;					// File to write listing to
-int regbank;					// RISC register bank
 int segpadsize;					// Segment padding size
 int endian;						// Host processor endianess (0 = LE, 1 = BE)
 char * objfname;				// Object filename pointer
@@ -316,7 +315,6 @@ int Process(int argc, char ** argv)
 	rdsp = 0;						// Initialize DSP assembly flag
 	robjproc = 0;					// Initialize OP assembly flag
 	lsym_flag = 1;					// Include local symbols in object file
-	regbank = BANK_N;				// No RISC register bank specified
 	orgactive = 0;					// Not in RISC org section
 	orgwarning = 0;					// No ORG warning issued
 	segpadsize = 2;					// Initialize segment padding size
