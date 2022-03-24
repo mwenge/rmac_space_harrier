@@ -154,14 +154,6 @@ static char * regname[] = {
 	"a10","b10","x","y","","","ab","ba"  // 312,319
 };
 
-WARNING("We should get rid of this table, it's a subset of the table above")
-static char * riscregname[] = {
-	 "r0",  "r1",  "r2",  "r3",  "r4", "r5",   "r6",  "r7",
-	 "r8",  "r9", "r10", "r11", "r12", "r13", "r14", "r15",
-	"r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23",
-	"r24", "r25", "r26", "r27", "r28", "r29", "r30", "r31"
-};
-
 
 //
 // Initialize tokenizer
@@ -517,14 +509,9 @@ arg_num:
 						// This is a hack. It might be better table-driven.
 						d = NULL;
 
-						if ((*tk >= REG68_D0) && !rdsp && !rgpu)
+						if (*tk >= REG68_D0)
 						{
 							d = regname[(int)*tk++ - REG68_D0];
-							goto strcopy;
-						}
-						else if ((*tk >= REGRISC_R0) && (*tk <= REGRISC_R31))
-						{
-							d = riscregname[(int)*tk++ - REGRISC_R0];
 							goto strcopy;
 						}
 						else
