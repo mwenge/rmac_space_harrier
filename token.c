@@ -1215,7 +1215,7 @@ DEBUG { printf("TokenizeLine: Calling fpop() from SRC_IFILE...\n"); }
 			{
 				// Only proceed if no equrundef has been detected. In that case we need to store the symbol
 				// because the directive handler (d_equrundef) will run outside this loop, further into procln.c
-				if (!equrundef)
+				if (!equrundef && !disabled)
 				{
 					// Last attempt: let's see if this is an equated register.
 					// If yes, then just store the register's keyword value instead of the symbol
