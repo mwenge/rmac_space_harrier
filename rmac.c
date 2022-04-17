@@ -776,6 +776,7 @@ int main(int argc, char ** argv)
 {
 	perm_verb_flag = 0;				// Clobber "permanent" verbose flag
 	legacy_flag = 1;				// Default is legacy mode on (:-P)
+	optim_flags[OPT_56K_SHORT] = 1; // This ensures compatibilty with Motorola's 56k assembler
 
 	cmdlnexec = argv[0];			// Obtain executable name
 	endian = GetEndianess();		// Get processor endianess
