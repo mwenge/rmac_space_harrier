@@ -222,6 +222,7 @@ PTR
 #define LABEL        0			// User-defined symbol
 #define MACRO        1			// Macro definition
 #define MACARG       2			// Macro argument
+#define DBGSYM       3			// stabs debug symbol
 #define SY_UNDEF     -1			// Undefined (lookup never matches it)
 
 // Symbol and expression attributes

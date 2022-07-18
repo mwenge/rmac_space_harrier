@@ -37,6 +37,9 @@ SYM
 	LLIST * last;			// * -> end of macro linked list
 	uint16_t cfileno;		// File the macro is defined in
 	uint32_t uid;			// Symbol's unique ID
+	uint8_t st_type;		// stabs debug symbol's "type" field
+	uint8_t st_other;		// stabs debug symbol's "other" field
+	uint16_t st_desc;		// stabs debug symbol's "description" field
 };
 
 // Exported variables
@@ -54,6 +57,7 @@ uint32_t AssignSymbolNos(uint8_t *, uint8_t *(*)());
 uint32_t AssignSymbolNosELF(uint8_t *, uint8_t *(*)());
 void DumpLODSymbols(void);
 uint8_t * GetSymbolNameByUID(uint32_t);
+SYM * NewDebugSymbol(uint8_t *, uint8_t, uint8_t, uint16_t);
 
 #endif // __SYMBOL_H__
 
