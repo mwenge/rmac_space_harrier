@@ -113,6 +113,7 @@ opt     66
 .objproc	67
 .dsm	68
 dsm	68
+.align 69
 .if		500
 if		500
 .else	501
