@@ -243,6 +243,7 @@ int d_6502()
 	regtab = reg65tab;
 	regcheck = reg65check;
 	regaccept = reg65accept;
+	used_architectures |= M6502;
 
 	return 0;
 }
@@ -566,6 +567,26 @@ void m6502obj(int ofd)
 		unused = write(ofd, header, 4);
 		// Write the segment data
 		unused = write(ofd, p + l[0], l[1] - l[0]);
+	}
+}
+
+
+// Write raw 6502 org'd code.
+// Super copypasta'd from above function
+void m6502raw(int ofd)
+{
+	CHUNK * ch = sect[M6502].scode;
+
+	// If no 6502 code was generated, bail out
+	if ((ch == NULL) || (ch->challoc == 0))
+		return;
+
+	register uint8_t *p = ch->chptr;
+
+	for(uint16_t * l=&orgmap[0][0]; l<currentorg; l+=2)
+	{
+		// Write the segment data
+		uint32_t unused = write(ofd, p + l[0], l[1] - l[0]);
 	}
 }
 
