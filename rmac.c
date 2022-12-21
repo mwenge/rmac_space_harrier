@@ -163,6 +163,7 @@ void DisplayHelp(void)
 		"  -f[format]        Output object file format\n"
 		"                    a: ALCYON\n"
 		"                    b: BSD (use this for Jaguar)\n"
+		"                    c: PRG (C64)\n"
 		"                    e: ELF\n"
 		"                    p: P56 (use this for DSP56001 only)\n"
 		"                    l: LOD (use this for DSP56001 only)\n"
@@ -442,6 +443,10 @@ int Process(int argc, char ** argv)
 				case 'b':			// -fb = BSD (Jaguar Recommended: 3 out 4 jaguars recommend it!)
 				case 'B':
 					obj_format = BSD;
+					break;
+				case 'c':
+				case 'C':
+					obj_format = C64PRG;
 					break;
 				case 'e':			// -fe = ELF
 				case 'E':

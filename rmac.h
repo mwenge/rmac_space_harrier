@@ -198,6 +198,7 @@ LOD,				// DSP 56001 object format
 P56,				// DSP 56001 object format
 XEX, 				// COM/EXE/XEX/whatever a8 object format
 RAW,				// Output at absolute address
+C64PRG,				// C64 .PRG format
 };
 
 // Assembler token
