@@ -7,6 +7,7 @@
 #
 echo "Cross compiling for Win32..."
 export PATH=/opt/mxe/usr/bin:$PATH
-make CROSS=i686-pc-mingw32-
+#make CROSS=i686-pc-mingw32-
+make CROSS=i686-w64-mingw32.static-
 rel=`git log -1 --pretty=format:%ci | cut -d ' ' -f 1 | tr -d -`
 mv rmac rmac.exe && upx -9v rmac.exe && zip -9v rmac-$rel.zip rmac.exe

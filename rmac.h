@@ -22,6 +22,7 @@
 #if defined(WIN32) || defined(WIN64)
 	#include <io.h>
 	#include <fcntl.h>
+	#include "dirent_lose.h"
 	// Release platform - windows
 	#define PLATFORM        "Win32"
 	#define _OPEN_FLAGS     _O_TRUNC|_O_CREAT|_O_BINARY|_O_RDWR
@@ -54,7 +55,18 @@
 
 	#endif
 
+	// Ever since Visual Studio... 2017? 2019? the following constants come
+	// defined in the platform SDK, which leads to endless warnings from the
+	// compiler. So let's just put the pacifier on and undef them, sheesh! (No,
+	// we won't rename the defines, we've been here since 1986, Visual Studio
+	// wasn't even a glimpse in the milkman's eyes, if you catch my drift)
+	#undef CONST
+	#undef ERROR
+	#undef TEXT
+
 #else
+
+	#include <dirent.h>
 
 	#ifdef __GCCUNIX__
 
@@ -156,19 +168,7 @@
 // Non-target specific stuff
 //
 #include <inttypes.h>
-#include <dirent.h>
 #include "symbol.h"
-
-#if defined(WIN32) || defined(WIN64)
-// Ever since Visual Studio... 2017? 2019? the following constants come defined in the
-// platform SDK, which leads to endless warnings from the compiler. So let's just
-// put the pacifier on and undef them, sheesh! (No, we won't rename the defines,
-// we've been here since 1986, Visual Studio wasn't even a glimpse in the milkman's eyes,
-// if you catch my drift)
-#undef CONST
-#undef ERROR
-#undef TEXT
-#endif
 
 #define BYTE         uint8_t
 #define WORD         uint16_t
