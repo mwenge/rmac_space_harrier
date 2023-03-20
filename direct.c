@@ -635,7 +635,7 @@ allright:
 			return error("expected comma after incbin filename");
 		}
 
-		if (tok != EOL)
+		if (*tok != EOL)
 		{
 			if (*tok != ',')
 			{
