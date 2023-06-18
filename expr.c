@@ -262,7 +262,7 @@ int expr1(void)
 						goto allright;
 				}
 
-				return error("cannot open: \"%s\"", string[tok[1]]);
+				return error("cannot open: \"%s\"", string[*tok]);
 			}
 
 allright:
