@@ -1684,7 +1684,9 @@ int d_dcb(WORD siz)
 		auto_even();
 
 	dep_block((uint32_t)evalc, siz, (uint32_t)eval, eattr, exprbuf);
-	return 0;
+
+    ErrorIfNotAtEOL();
+    return 0;
 }
 
 
