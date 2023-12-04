@@ -962,10 +962,16 @@ IS_SUPPRESSEDn:
 				{
 					parenthesis_level--;
 					if (parenthesis_level < 0) return error("unbalanced parenthesis in expression");
+					if (look_ahead[1] == DOTW || look_ahead[1] == DOTL)
+					{
+						tok--;
+						this_is_an_expression = 1;
+						break;
+					}
 					look_ahead++;
 					continue;
 				}
-				if (*look_ahead == ACONST||*look_ahead==FCONST)
+				if (*look_ahead == ACONST || *look_ahead == FCONST)
 				{
 					look_ahead += 3;	// Skip all the data associated with ACONST
 					continue;
@@ -979,7 +985,9 @@ IS_SUPPRESSEDn:
 
 			// It could be that this is really just an expression prefixing a
 			// register as a displacement...
-			if (*tok == '(')
+			// (ggn) Or we could have hit an expression from the peeking above which
+			// is postifixed by a ".w" or ".l"
+			if (*tok == '(' || *tok == DOTW || *tok == DOTL)
 			{
 				goto CHK_FOR_DISPn;
 			}
