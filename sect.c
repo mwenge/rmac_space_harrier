@@ -29,6 +29,9 @@ void SwitchSection(int);
 SECT sect[NSECTS];		// All sections...
 int cursect;			// Current section number
 
+// Globals
+int fixups_active = 0;	// Give a heads up to expr() because it might need to take some special measures
+
 // These are copied from the section descriptor, the current code chunk
 // descriptor and the current fixup chunk descriptor when a switch is made into
 // a section. They are copied back to the descriptors when the section is left.
@@ -540,7 +543,7 @@ int ResolveFixups(int sno)
 						{
 						case TEXT:
 // Shouldn't there be a break here, since otherwise, it will point to the DATA section?
-//							break;
+							break;
 						case DATA:
 							eval += sect[TEXT].sloc;
 							break;
@@ -1043,6 +1046,11 @@ int ResolveAllFixups(void)
 	// Make undefined symbols GLOBL
 	if (glob_flag)
 		ForceUndefinedSymbolsGlobal();
+
+	if (prg_flag)
+	{
+		fixups_active = 1;
+	}
 
 	DEBUG printf("Resolving TEXT sections...\n");
 	ResolveFixups(TEXT);

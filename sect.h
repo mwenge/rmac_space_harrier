@@ -200,6 +200,7 @@ extern int cursect;
 extern SECT sect[];
 extern uint32_t challoc;
 extern CHUNK * scode;
+extern int fixups_active;
 
 // Prototypes
 void InitSection(void);
