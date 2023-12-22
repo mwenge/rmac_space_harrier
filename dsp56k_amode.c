@@ -2630,11 +2630,11 @@ deposit_immediate_long_with_register:
 						return inst;
 					}
 
-					if (((int32_t)dspImmedEXVAL < 0x100) && ((int32_t)dspImmedEXVAL >= -0x100))
+					if (dspImmedEXVAL + 0x100 < 0x200)
 					{
 						// value fits in 8 bits - immediate move
 deposit_immediate_short_with_register:
-						inst = 0b0010000000000000 + (immreg << 8) + (uint32_t)dspImmedEXVAL;
+						inst = 0b0010000000000000 + (immreg << 8) | (uint8_t)dspImmedEXVAL;
 						return inst;
 					}
 					else
