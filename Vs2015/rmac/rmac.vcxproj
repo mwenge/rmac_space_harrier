@@ -49,7 +49,6 @@
     <ClInclude Include="..\..\68ktab.h" />
     <ClInclude Include="..\..\amode.h" />
     <ClInclude Include="..\..\debug.h" />
-    <ClCompile Include="..\..\dirent_lose.h" />
     <ClInclude Include="..\..\direct.h" />
     <ClInclude Include="..\..\dsp56k.h" />
     <ClInclude Include="..\..\dsp56k_amode.h" />

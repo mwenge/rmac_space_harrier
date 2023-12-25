@@ -68,8 +68,10 @@
 // B10 Accumulator B= B1:B0 (48 bits)
 
 // Attribute masks
-#define PARMOVE      0x00000001L
-#define NOPARMO      0x00000000L
+#define PARMOVE		0x00000001L
+#define NOPARMO		0x00000000L
+#define PARNOWRITE	0x00000002L	// Instruction does not write to a destination (CMP and TST mostly)
+#define PARTEST		(PARMOVE|PARNOWRITE)
 
 // DSP EA modes
 
