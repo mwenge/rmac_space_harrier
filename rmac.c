@@ -427,7 +427,24 @@ int Process(int argc, char ** argv)
 				}
 
 				sy->sattr = DEFINED | EQUATED | ABS;
-				sy->svalue = (*s ? (uint64_t)atoi(s) : 0);
+				sy->svalue = 0;
+				if (*s)
+				{
+					if (*s == '$')
+					{
+						// Hex number
+						s++;
+						if (*s)
+						{
+							sy->svalue = strtol(s, 0, 16);
+						}
+					}
+					else
+					{
+						sy->svalue = (uint64_t)atoi(s);
+					}
+				}
+				//sy->svalue = (*s ? (uint64_t)atoi(s) : 0);
 				break;
 			case 'e':				// Redirect error message output
 			case 'E':

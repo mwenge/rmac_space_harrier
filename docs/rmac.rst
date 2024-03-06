@@ -116,7 +116,7 @@ is noname.o. The **-o** switch (see below) can be used change the output file na
 ===================  ===========
 Switch               Description
 ===================  ===========
--dname\ *[=value]*   Define symbol, with optional value.
+-dname\ *[=value]*   Define symbol, with optional value. Prefix value with **$** for hexadecimal input.
 -e\ *[file[.err]]*   Direct error messages to the specified file.
 -fa                  ALCYON output object file format (implied when **-ps** is enabled).
 -fb                  BSD COFF output object file format.
@@ -152,7 +152,7 @@ Switch               Description
 
                       `jerry - Jaguar DSP JRISC`
 
-                      -o\ *file[.o]*       Direct object code output to the specified file.
+-o\ *file[.o]*        Direct object code output to the specified file.
 +/~oall               Turn all optimisations on/off
 +o\ *0-30*/*p*        Enable specific optimisation
 ~o\ *0-30*/*p*        Disable specific optimisation
@@ -715,8 +715,8 @@ bits set (i.e. character codes 128...255).
 
 You should be aware that backslash characters are popular in GEMDOS path
 names, and that you may have to escape backslash characters in your existing source
-code. For example, to get the file "'c:\\auto\\ahdi.s'" you would specify the string
-"`c:\\\\auto\\\\ahdi.s`".
+code. For example, to get the file ``c:\auto\ahdi.s`` you would specify the string
+``c:\\auto\\ahdi.s``.
 
 `Register Lists`_
 '''''''''''''''''
@@ -1699,7 +1699,7 @@ by number.
 ============ ================================================
 Special Form Description
 ============ ================================================
-``\\``       a single "\",
+``\\``       a single "\\",
 ``\~``       a unique label of the form "Mn"
 ``\#``       the number of arguments actually specified
 ``\!``       the "dot-size" specified on the macro invocation
