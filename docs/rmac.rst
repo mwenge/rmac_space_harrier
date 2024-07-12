@@ -4,7 +4,7 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.0.23
+version 2.2.24
 ==============
 
 © and notes
@@ -17,7 +17,7 @@ the accuracy of printed or duplicated material after the date of publication and
 disclaims liability for changes, errors or omissions.*
 
 
-*Copyright © 2011-2022, the rmac authors*
+*Copyright © 2011-2024, the rmac authors*
 
 *All rights reserved.*
 
@@ -1699,7 +1699,7 @@ by number.
 ============ ================================================
 Special Form Description
 ============ ================================================
-``\\``       a single "\\",
+``\\``       a single ``\``,
 ``\~``       a unique label of the form "Mn"
 ``\#``       the number of arguments actually specified
 ``\!``       the "dot-size" specified on the macro invocation
