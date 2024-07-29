@@ -511,7 +511,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 				*AnEXVAL = (LONG)(((int32_t)(((uint32_t)*AnEXVAL) << (32 - 6))) >> (32 - 6));  // Sign extend 6 to 32 bits
 
 				if (*AnEXVAL < 0xFFFFFFC0)
-					return error("I/O Short Addressing Mode addresses must be between $FFE0 and $1F");
+					return error("I/O Short Addressing Mode addresses must be between $FFE0 and $FFFF");
 			}
 
 			*am = M_DSPPP;
