@@ -586,7 +586,7 @@ int dsp_imm12_abs16(LONG inst)
 
 	if (dsp_a1exattr & DEFINED)
 	{
-		D_dsp((a1exval - 1));
+		D_dsp((dsp_a1exval - 1));
 	}
 	else
 	{
