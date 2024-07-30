@@ -2437,6 +2437,7 @@ static inline LONG checkea(const uint32_t termchar, const int strings)
 			else
 				return error(ea_errors[strings][11]);
 		}
+		return error("Expected R0-R7 in effective addressing mode");
 	}
 
 	return error("internal assembler error: Please report this error message: 'reached the end of checkea' with the line of code that caused it. Thanks, and sorry for the inconvenience");
