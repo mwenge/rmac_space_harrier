@@ -838,6 +838,10 @@ for(int j=0; j<i; j++)
 	}
 	else if (obj_format == P56 || obj_format == LOD)
 	{
+		// Check for at least one ORG section defined
+		if (!dsp_orgmap[0].chunk)
+			return error("Cannot output 56001 binaries without an .org directive");
+		
 		// Allocate 6MB object file image memory
 		uint8_t * buf = malloc(0x600000);
 
