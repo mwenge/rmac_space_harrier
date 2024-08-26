@@ -1225,6 +1225,9 @@ int d_ds(WORD siz)
 	if (!(eattr & DEFINED))
 		return error("undefined symbols not allowed in .ds statements");
 	
+	if ((eattr&(FLOAT | RISCREG)))
+		return error(".ds value must be integer");
+	
 	// Check to see if the value being passed in is negative (who the hell does
 	// that?--nobody does; it's the code gremlins, or rum, what does it)
 	// N.B.: Since 'eval' is of type uint64_t, if it goes negative, it will
