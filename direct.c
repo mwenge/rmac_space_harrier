@@ -1742,7 +1742,7 @@ int d_init(WORD def_siz)
 		switch (*tok++)
 		{                                 // Determine size of object to deposit
 		case DOTB: siz = SIZB; break;
-		case DOTW: siz = SIZB; break;
+		case DOTW: siz = SIZW; break;
 		case DOTL: siz = SIZL; break;
 		default:
 			siz = def_siz;
