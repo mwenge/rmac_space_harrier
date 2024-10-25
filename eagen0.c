@@ -95,7 +95,7 @@ int eaNgen(WORD siz)
 			// Just deposit it
 			if ((aNexattr & TDB) == cursect)
 				v -= (uint32_t)sloc;
-			else if ((aNexattr & TDB) != ABS)
+			else if (!prg_flag && (aNexattr & TDB) != ABS)
 				error(rel_error);
 
 			if (v + 0x8000 >= 0x10000)

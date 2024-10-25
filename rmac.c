@@ -33,7 +33,7 @@ int glob_flag;					// Assume undefined symbols are global
 int lsym_flag;					// Include local symbols in object file (ALWAYS true)
 int dsym_flag;					// Gen debug syms (Requires obj_format = BSD)
 int optim_warn_flag;			// Warn about possible short branches
-int prg_flag;					// !=0, produce .PRG executable (2=symbols)
+int prg_flag;					// !=0, produce .PRG executable (2=symbols, 3=extended symbols)
 int legacy_flag;				// Do stuff like insert code in RISC assembler
 int obj_format;					// Object format flag
 int debug;						// [1..9] Enable debugging levels
