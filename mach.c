@@ -1138,7 +1138,9 @@ immed1:
 	D_word(inst);
 	D_word(rmask);
 	ea0gen(siz);
-
+	
+	ErrorIfNotAtEOL();
+	
 	return OK;
 }
 
@@ -3539,7 +3541,9 @@ fmovem_loop_2:
 	}
 	else
 		return error("bad size suffix");
-
+	
+	ErrorIfNotAtEOL();
+	
 	return OK;
 }
 
