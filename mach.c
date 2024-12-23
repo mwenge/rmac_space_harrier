@@ -1186,6 +1186,7 @@ int m_clrd(WORD inst, WORD siz)
 //
 int m_br30(WORD inst, WORD siz)
 {
+	CHECK00;
 	if (a0exattr & DEFINED)
 	{
 		if ((a0exattr & TDB) != cursect)

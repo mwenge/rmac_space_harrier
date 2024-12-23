@@ -1811,7 +1811,7 @@ argument.
      ::
 
        .macro Fopen file, mode
-          movs.w   \mode,-(sp)  ;push open mode
+          move.w   \mode,-(sp)  ;push open mode
           move.1   \file,-(sp)  ;push address of tile name
           Gemdos   $3d,8        ;do the GEMDOS call
        .endm
