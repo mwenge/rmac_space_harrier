@@ -802,7 +802,7 @@ int fpop(void)
 
 	// Give a warning to the user that we had to wipe their bum for them
 	if (numUnmatched > 0)
-		warn("missing %d .endif(s)", numUnmatched);
+		error("missing %d .endif(s)", numUnmatched);
 
 	tok = inobj->in_otok;	// Restore tok and etok
 	etok = inobj->in_etok;

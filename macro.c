@@ -53,7 +53,7 @@ void InitMacro(void)
 //
 int ExitMacro(void)
 {
-WARNING(!!! Bad macro exiting !!!)
+// WARNING(!!! Bad macro exiting !!!)
 /*
 This is a problem. Currently, the argument logic just keeps the current
 arguments and doesn't save anything if a new macro is called in the middle
