@@ -154,7 +154,7 @@ void Assemble(void)
 	char * opname = NULL;		// Name of dirctve/mnemonic/macro
 	int listflag;				// 0: Don't call listeol()
 	WORD rmask;					// Register list, for REG
-	int equreg;				// RISC register
+	int equreg;					// RISC register
 	listflag = 0;				// Initialise listing flag
 
 loop:							// Line processing loop label

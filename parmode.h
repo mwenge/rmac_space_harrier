@@ -343,14 +343,21 @@ AMn_IXN:                 // Handle any indexed (tok -> a comma)
 					{
 						// Defined, absolute values from $FFFF8000..$00007FFF
 						// get optimized to absolute short
-						if (CHECK_OPTS(OPT_020_DISP)
+						if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
 							&& ((AnBEXATTR & (TDB | DEFINED)) == DEFINED)
 							&& (((uint32_t)AnBEXVAL + 0x8000) < 0x10000))
 						{
-							AnEXTEN |= EXT_BDSIZEW;
+							if (CHECK_OPTS(OPT_020_DISP))
+							{
+								AnEXTEN |= EXT_BDSIZEW;
 
-							if (optim_warn_flag)
+								if (optim_warn_flag)
 								warn("o5: absolute value in base displacement ranging $FFFF8000..$00007FFF optimised to absolute short");
+							}
+							else if (optim_warn_flag)
+							{
+								warn("o5: potential absolute value in base displacement ranging $FFFF8000..$00007FFF optimisation to absolute short");
+							}
 						}
 						else
 						{
@@ -639,15 +646,22 @@ CHECKODn:
 
 					// Defined, absolute values from $FFFF8000..$00007FFF get
 					// optimized to absolute short
-					if (CHECK_OPTS(OPT_020_DISP)
+					if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
 						&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
 						&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 					{
-						od_ea = EXT_IISPOSW; // Word outer displacement
-						AMn = MEMPOST + ea_PC;
+						if (CHECK_OPTS(OPT_020_DISP))
+						{
+							od_ea = EXT_IISPOSW; // Word outer displacement
+							AMn = MEMPOST + ea_PC;
 
-						if (optim_warn_flag)
+							if (optim_warn_flag)
 							warn("o5: absolute value in outer displacement ranging $FFFF8000..$00007FFF optimised to absolute short");
+						}
+						else if (optim_warn_flag)
+						{
+							warn("o5: potential absolute value in outer displacement ranging $FFFF8000..$00007FFF optimisation to absolute short");
+						}
 					}
 					AnEXTEN |= od_ea;
 				}
@@ -682,13 +696,24 @@ IS_SUPPRESSEDn:
 
 				expr(AnEXPR, &AnEXVAL, &AnEXATTR, &AnESYM);
 
-				if (CHECK_OPTS(OPT_020_DISP) && (AnEXVAL == 0))
+				if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag) && (AnEXVAL == 0))
 				{
-					// od=0 so optimise it out
-					AMn = MEMPOST + ea_PC;		 // let's say it's ([bd,An],Xn,od) with od=0 then
-					AnEXTEN |= EXT_IISNOIN; // No outer displacement
-					tok++;
-					goto AnOK;
+					if (CHECK_OPTS(OPT_020_DISP))
+					{
+						// od=0 so optimise it out
+						AMn = MEMPOST + ea_PC;		 // let's say it's ([bd,An],Xn,od) with od=0 then
+						AnEXTEN |= EXT_IISNOIN; // No outer displacement
+						tok++;
+						if (optim_warn_flag)
+						{
+							warn("o5: Zero outer displacement optimised out completely");
+						}
+						goto AnOK;
+					}
+					else if (optim_warn_flag)
+					{
+						warn("o5: potential zero outer displacement optimissation");
+					}
 				}
 
 				// ([bd,An/PC],Xn,od)
@@ -710,16 +735,6 @@ IS_SUPPRESSEDn:
 						//AnEXTEN|=EXT_IISNOIW; // Word outer displacement
 						AMn = MEMPOST + ea_PC;
 						tok++;
-					}
-					// Defined, absolute values from $FFFF8000..$00007FFF get
-					// optimized to absolute short
-					else if (CHECK_OPTS(OPT_020_DISP)
-						&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
-						&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
-					{
-						//AnEXTEN|=EXT_IISNOIW; // Word outer displacement with IS suppressed
-						if (optim_warn_flag)
-							warn("o5: outer displacement absolute value from $FFFF8000..$00007FFF optimised to absolute short");
 					}
 				}
 
@@ -877,14 +892,21 @@ IS_SUPPRESSEDn:
 
 						// Defined, absolute values from $FFFF8000..$00007FFF
 						// get optimized to absolute short
-						if (CHECK_OPTS(OPT_020_DISP)
+						if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
 							&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
 							&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 						{
-							expr_size = EXT_IISPREW;
+							if (CHECK_OPTS(OPT_020_DISP))
+							{
+								expr_size = EXT_IISPREW;
 
-							if (optim_warn_flag)
-								warn("o5: outer displacement absolute value from $FFFF8000..$00007FFF optimised to absolute short");
+								if (optim_warn_flag)
+									warn("o5: outer displacement absolute value from $FFFF8000..$00007FFF optimised to absolute short");
+							}
+							else if (optim_warn_flag)
+							{
+								warn("o5: potential outer displacement absolute value from ranging $FFFF8000..$00007FFF optimisation to absolute short");
+							}
 						}
 					}
 
@@ -1238,14 +1260,20 @@ CHK_FOR_DISPn:
 			{
 				// Defined, absolute values from $FFFF8000..$00007FFF get
 				// optimized to absolute short
-				if (CHECK_OPTS(OPT_ABS_SHORT)
-					&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
+				if (((AnEXATTR & (TDB | DEFINED)) == DEFINED)
 					&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 				{
-					AMn = ABSW;
+					if (CHECK_OPTS(OPT_ABS_SHORT))
+					{
+						AMn = ABSW;
 
-					if (optim_warn_flag)
+						if (optim_warn_flag)
 						warn("o0: absolute value from $FFFF8000..$00007FFF optimised to absolute short");
+					}
+					else if (optim_warn_flag)
+					{
+						warn("o0: potential absolute value from $FFFF8000..$00007FFF absolute short optimisation");
+					}
 				}
 			}
 

@@ -187,7 +187,7 @@ void DisplayHelp(void)
 		"                    o5: 68020+ Absolute long base/outer disp. to word\n"
 		"                    o6: Null branches to NOP\n"
 		"                    o7: clr.l Dx to moveq #0,Dx\n"
-		"                    o8: adda.w/l #x,Dy to addq.w/l #x,Dy\n"
+		"                    o8: adda.w/l #x,Ay to addq.w/l #x,Ay\n"
 		"                    o9: adda.w/l #x,Ay to lea x(Dy),Ay\n"
 		"                    o10: 56001 Use short format for immediate values if possible\n"
 		"                    o11: 56001 Auto convert short addressing mode to long (default: on)\n"
