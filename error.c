@@ -113,7 +113,8 @@ int error(const char * text, ...)
 		{
 			// This is basically SetFilenameForErrorReporting() but we don't
 			// call it here as it will clobber curfname. That function is used
-			// during fixups only so it really doesn't matter at that point...
+			// during fixups only so it really doesn't matter if it clobbers
+			// those variables at that point...
 			char * filename;
 			FILEREC * fr;
 			uint16_t fnum = cur_inobj->inobj.imacro->im_macro->cfileno;
@@ -138,7 +139,17 @@ int error(const char * text, ...)
 
 			filename = fr->frec_name;
 
-			sprintf(buf1, "%s %d: Error: %s\nCalled from: %s %d\n", filename, cur_inobj->inobj.imacro->im_macro->lineList->lineno, buf,
+			// Printing the line inside the macro where the error happens turned out
+			// to be a bit tricky. Since cur_inobj->inobj.imacro doesn't contain any
+			// easily accessible line information about the current macro's line
+			// we use the hack of accessing the next line's lineno, subtract one and
+			// print that number (since macros are sequential inside a file this should
+			// work ok). This feels wrong, if there is information about the next
+			// macro then why can't we access the current one's? It boils down that
+			// we're inside a linked list, and when the current macro line is handed
+			// off to the line parser, we've already lost that information. So we
+			// either have to record it there or just do this slight hack here.
+			sprintf(buf1, "%s %d: Error: %s\nCalled from: %s %d\n", filename, cur_inobj->inobj.imacro->im_nextln->lineno-1, buf,
 			curfname, curlineno);
 		}
 			break;

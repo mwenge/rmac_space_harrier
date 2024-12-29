@@ -127,7 +127,7 @@ int defmac1(char * ln, int notEndFlag)
 			curmac->last->next = malloc(sizeof(LLIST));
 			curmac->last->next->next = NULL;
 			curmac->last->next->line = strdup(ln);
-			curmac->lineList->lineno = curlineno;
+			curmac->last->next->lineno = curlineno;
 			curmac->last = curmac->last->next;
 		}
 
