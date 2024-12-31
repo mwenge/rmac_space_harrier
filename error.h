@@ -16,6 +16,7 @@
 // Exported variables
 extern int errcnt;
 extern char * err_fname;
+extern int macro_error_line_number;
 
 // Exported functions
 int error(const char *, ...);

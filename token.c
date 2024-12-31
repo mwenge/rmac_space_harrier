@@ -667,6 +667,12 @@ char * GetNextMacroLine(void)
 		return NULL;
 
 	imacro->im_nextln = strp->next;
+
+	// Record the line we're expanding here as if this errors out then
+	// it's too late to find this info (since macros are stored in a
+	// single linked list)
+	macro_error_line_number = strp->lineno;
+
 //	ExpandMacro((char *)(strp + 1), imacro->im_lnbuf, LNSIZ);
 	ExpandMacro(strp->line, imacro->im_lnbuf, LNSIZ);
 

@@ -15,7 +15,7 @@
 
 #define MAJOR   2		// Major version number
 #define MINOR   3		// Minor version number
-#define PATCH   1		// Patch release number
+#define PATCH   2		// Patch release number
 // Patch release number
 
 #endif // __VERSION_H__
