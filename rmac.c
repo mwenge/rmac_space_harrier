@@ -369,14 +369,14 @@ int Process(int argc, char ** argv)
 	orgactive = 0;					// Not in RISC org section
 	orgwarning = 0;					// No ORG warning issued
 	segpadsize = 2;					// Initialize segment padding size
-    dsp_orgmap[0].start = 0;		// Initialize 56001 org initial address
-    dsp_orgmap[0].memtype = ORG_P;	// Initialize 56001 org start segment
+	dsp_orgmap[0].start = 0;		// Initialize 56001 org initial address
+	dsp_orgmap[0].memtype = ORG_P;	// Initialize 56001 org start segment
 	m6502 = 0;						// 6502 mode off by default
 	regbase = reg68base;			// Initialise DFA register tables
 	regtab = reg68tab;				// Idem
 	regcheck = reg68check;			// Idem
 	regaccept = reg68accept;		// Idem
-    correctMathRules = 0;			// respect operator precedence
+	correctMathRules = 0;			// respect operator precedence
 	used_architectures = 0;			// Initialise used architectures bitfield
 	// Initialize modules
 	InitSymbolTable();				// Symbol table
@@ -388,6 +388,10 @@ int Process(int argc, char ** argv)
 	InitMacro();					// Macro processor
 	InitListing();					// Listing generator
 	Init6502();						// 6502 assembler
+	
+	// Make our presence known
+	sy = NewSymbol("_RMAC_", LABEL, 0);
+	sy->svalue = (MAJOR<<24)|(MINOR<<16)|((PATCH/10)<<8)|(PATCH%10);
 
 	// Process command line arguments and assemble source files
 	for(argno=0; argno<argc; argno++)

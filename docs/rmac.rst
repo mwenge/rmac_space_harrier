@@ -393,6 +393,16 @@ the following important exceptions:
    fatal error that you must deal with by splitting up your source files, re-sizing
    or eliminating memory-using programs such as ramdisks and desk accessories,
    or buying more RAM.
+ * rmac can be indentified during assembly by checking for the definition of a symbol
+   called ``_RMAC_``. Furthermore, the exact version of the assembler can be obtained
+   by reading the value of ``_RMAC_``. It is encoded in BCD format using the following
+   convention:
+
+   #. Major version (1 BCD digit)
+   #. Minor version (1 BCD digit)
+   #. Patch version (2 BCD digits)
+
+   For exmaple, version 2.1.15 is encoded as ``$02010105``.
 
 Forward Branches
 ''''''''''''''''
