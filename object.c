@@ -21,10 +21,16 @@
 
 uint32_t symsize = 0;			// Size of BSD/ELF symbol table
 uint32_t strindx = 0x00000004;	// BSD/ELF string table index
+uint32_t current_file_name_index;	// Caches the current filename for HiSoft debug symbol generation
 uint8_t * strtable;				// Pointer to the symbol string table
 uint8_t * objImage;				// Global object image pointer
 int elfHdrNum[9] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-uint32_t extraSyms;
+uint32_t extraSyms;				// Count ELF extra symbols
+
+uint8_t hisoft_header[] = {
+	0x00, 0x00, 0x03, 0xF1, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00, 0x48, 0x45, 0x41, 0x44,
+	0x44, 0x42, 0x47, 0x56, 0x30, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00};
 
 static uint16_t tdb_tab[] = {
 	0,				// absolute
@@ -69,6 +75,12 @@ static void WriteP56(void);
 //
 uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 {
+	// Bail if symbol is line number information
+	if (sym->st_type == 0x44 || sym->st_type == 0x4c || sym->st_type == 0x64 || sym->st_type == 0x84)
+	{
+		return buf;
+	}
+
 	// Copy symbol name to buffer (first 8 chars or less)
 	register uint8_t * s = sym->sname;
 	register int i;
@@ -154,6 +166,27 @@ uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 	buf += extra;
 
 	return buf;
+}
+
+uint8_t *AddHisoftLineNoEntry(uint8_t *buf, SYM *sym, int globflag)
+{
+	if (current_file_name_index != sym->cfileno)
+	{
+		// Not current file info - bail out
+		return buf;
+	}
+
+	if (!(sym->sattr & DEFINED && (sym->st_type == 0x4c || sym->st_type == 0x44)))
+		return buf;
+
+	chptr = buf;
+
+	D_long(sym->st_desc + 1);
+	D_long(sym->svalue);
+
+	symsize += 8;
+
+	return chptr;
 }
 
 //
@@ -537,10 +570,48 @@ int WriteObject(int fd)
 		// we're writing a RELMODed executable. N.B.: Destroys buffer!
 		tds = MarkImage(buf, tds, sect[TEXT].sloc, 1);
 		unused = write(fd, buf, tds);
+		
+		if (dsym_flag)
+		{
+			// HiSoft line number format. For more information on this, visit
+			// http://clarets.org/steve/projects/hisoft_line_numbers.html
+			chptr = buf;
+			D_long(0x3f1);		// Header
+			D_long(0);			// Length - Will be filled out when we know the size
+			D_long(0);			// Offset
+			D_long(0x4c494e45);	// Chunk type ("LINE")
+
+			write(fd, hisoft_header, sizeof(hisoft_header));
+
+			current_file_name_index = 0;
+			FILEREC *fr = filerec;					// Begin processing files one by one
+			while (fr)
+			{
+				chptr = buf + 16;
+				symsize = 16;
+
+				// Emit a filename
+				size_t fname_size = (strlen(fr->frec_name) + 3) & ~0x3;
+				D_long(fname_size / 4);
+				strncpy(chptr, fr->frec_name, fname_size);
+				chptr += fname_size;
+				symsize += fname_size + 4;
+
+				AssignSymbolNos(chptr, AddHisoftLineNoEntry);	// Build symbol and string tables
+				chptr = buf + 4;					// Point to sym table size hdr entry
+				D_long((symsize - 16 + fname_size) / 4);			// Write the symbol table size
+				unused = write(fd, buf, symsize);
+
+				fr = fr->frec_next;
+				current_file_name_index++;
+			}
+		}
+		free(buf);
 	}
 	else if (obj_format == ELF)
 	{
 		// Allocate 6MB object file image memory
+		// TODO: We can do better RAM allocation than this!
 		buf = malloc(0x600000);
 
 		if (buf == NULL)

@@ -124,7 +124,8 @@ Switch               Description
 -fe                  ELF output object file format.
 -fr                  Absolute address. Source code is required to have one .org statement.
 -fx                  Atari 800 com/exe/xex output object file format.
--g                   Generate source level debug info. Requires BSD COFF object file format.
+-g                   Generate source level debug info. Requires BSD COFF object file format,
+                     or ST `.prg` format where it will generate HiSoft Line Number format.
 -i\ *path*           Set include-file directory search path.
 -l\ *[file[prn]]*    Construct and direct assembly listing to the specified file.
 -l\ *\*[filename]*   Create an output listing file without pagination.

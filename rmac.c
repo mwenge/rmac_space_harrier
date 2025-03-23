@@ -169,7 +169,8 @@ void DisplayHelp(void)
 		"                    l: LOD (use this for DSP56001 only)\n"
 		"                    x: com/exe/xex (Atari 800)\n"
 		"                    r: absolute address\n"
-		"  -g                Output source level debug information (BSD object only)\n"
+		"  -g                Output source level debug information (BSD object.\n"
+		"                       In ST .prg mode, output HiSoft format)"
 		"  -i[path]          Directory to search for include files\n"
 		"  -l[filename]      Create an output listing file\n"
 		"  -l*[filename]     Create an output listing file without pagination\n"
@@ -312,7 +313,7 @@ static void ProcessFile(int fd, char *fname)
 		// Validate option compatibility
 		if (dsym_flag)
 		{
-			if (obj_format != BSD)
+			if (obj_format != BSD && obj_format != ALCYON)
 			{
 				printf("-g: debug information only supported with BSD object file format\n");
 				dsym_flag = 0;
