@@ -252,7 +252,10 @@ int ParseOptimization(char * optstring)
 			&& (optstring[3] == 'l' || optstring[3] == 'L')
 			&& (optstring[4] == 'l' || optstring[4] == 'L'))
 		{
-			memset(optim_flags, onoff, OPT_COUNT * sizeof(int));
+			for (int i = 0; i < OPT_COUNT; i++)
+			{
+				optim_flags[i] = onoff;
+			}
 			optstring += 5;
 		}
 		else if (optstring[1] == 'o' || optstring[1] == 'O') // Turn on specific optimisation

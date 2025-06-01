@@ -4,8 +4,8 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.2.39
-==============
+version 2.4.3
+=============
 
 © and notes
 ===========
@@ -17,7 +17,7 @@ the accuracy of printed or duplicated material after the date of publication and
 disclaims liability for changes, errors or omissions.*
 
 
-*Copyright © 2011-2024, the rmac authors*
+*Copyright © 2011-2025, the rmac authors*
 
 *All rights reserved.*
 
@@ -120,7 +120,7 @@ Switch               Description
 -e\ *[file[.err]]*   Direct error messages to the specified file.
 -fa                  ALCYON output object file format (implied when **-ps** is enabled).
 -fb                  BSD COFF output object file format.
--fb                  Commodore 64 PRG format.
+-fc                  Commodore 64 PRG format.
 -fe                  ELF output object file format.
 -fr                  Absolute address. Source code is required to have one .org statement.
 -fx                  Atari 800 com/exe/xex output object file format.
