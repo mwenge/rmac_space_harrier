@@ -673,6 +673,8 @@ and may not be used as symbols (e.g. labels, equates, or the names of macros):
       m0 m1 m2 m3 m4 m5 m6 m7
       r0 r1 r2 r3 r4 r5 r6 r7
 
+Note that only the keywords that correspond to the architecture are illegal,
+for example ``x0`` can be used safely in 68000 mode.
 
 `Constants`_
 ''''''''''''
@@ -1828,8 +1830,8 @@ argument.
        .endm
 
 The **String** macro is used to allocate storage for a string, and to place the
-string's address somewhere. The first argument should be a string or other expres-
-sion acceptable in a dc.b directive. The second argument is optional; it specifies
+string's address somewhere. The first argument should be a string or other expression
+acceptable in a ``dc.b`` directive. The second argument is optional; it specifies
 where the address of the string should be placed. If the second argument is omitted,
 the string's address is pushed onto the stack. The string data itself is kept in the
 data segment.
