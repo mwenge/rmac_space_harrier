@@ -782,40 +782,39 @@ int m_move(WORD inst, WORD size)
 
 			if (optim_warn_flag)
 				warn("o1: move.l #size,dx converted to moveq");
+			return OK;
 		}
 		else if (optim_warn_flag)
 		{
 			warn("o1: potential move.l #size,dx conversion to moveq");
 		}
 	}
-	else
+	
+	if ((am0 < ABASE) && (am1 < ABASE))			// 68000 modes
 	{
-		if ((am0 < ABASE) && (am1 < ABASE))			// 68000 modes
-		{
-			inst |= siz_12[siz] | am_6[am1] | reg_9[a1reg] | am0 | a0reg;
-
-			D_word(inst);
-
-			if (am0 >= ADISP)
-				ea0gen((WORD)siz);
-
-			if (am1 >= ADISP)
-				ea1gen((WORD)siz | 0x8000);   // Tell ea1gen we're move ea,ea
-		}
-		else					// 68020+ modes
-		{
-			inst |= siz_12[siz] | reg_9[a1reg] | extra_addressing[am0 - ABASE];
-
-			D_word(inst);
-
-			if (am0 >= ADISP)
-				ea0gen((WORD)siz);
-
-			if (am1 >= ADISP)
-				ea1gen((WORD)siz);
-		}
+		inst |= siz_12[siz] | am_6[am1] | reg_9[a1reg] | am0 | a0reg;
+	
+		D_word(inst);
+	
+		if (am0 >= ADISP)
+			ea0gen((WORD)siz);
+	
+		if (am1 >= ADISP)
+			ea1gen((WORD)siz | 0x8000);   		// Tell ea1gen we're move ea,ea
 	}
-
+	else										// 68020+ modes
+	{
+		inst |= siz_12[siz] | reg_9[a1reg] | extra_addressing[am0 - ABASE];
+	
+		D_word(inst);
+	
+		if (am0 >= ADISP)
+			ea0gen((WORD)siz);
+	
+		if (am1 >= ADISP)
+			ea1gen((WORD)siz);
+	}
+	
 	return OK;
 }
 
