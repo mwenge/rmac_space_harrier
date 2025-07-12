@@ -354,7 +354,7 @@ AMn_IXN:                 // Handle any indexed (tok -> a comma)
 								if (optim_warn_flag)
 								warn("o5: absolute value in base displacement ranging $FFFF8000..$00007FFF optimised to absolute short");
 							}
-							else if (optim_warn_flag)
+							else if (optim_warn_flag && !optimizeOff)
 							{
 								warn("o5: potential absolute value in base displacement ranging $FFFF8000..$00007FFF optimisation to absolute short");
 							}
@@ -658,7 +658,7 @@ CHECKODn:
 							if (optim_warn_flag)
 							warn("o5: absolute value in outer displacement ranging $FFFF8000..$00007FFF optimised to absolute short");
 						}
-						else if (optim_warn_flag)
+						else if (optim_warn_flag && !optimizeOff)
 						{
 							warn("o5: potential absolute value in outer displacement ranging $FFFF8000..$00007FFF optimisation to absolute short");
 						}
@@ -710,7 +710,7 @@ IS_SUPPRESSEDn:
 						}
 						goto AnOK;
 					}
-					else if (optim_warn_flag)
+					else if (optim_warn_flag && !optimizeOff)
 					{
 						warn("o5: potential zero outer displacement optimissation");
 					}
@@ -903,7 +903,7 @@ IS_SUPPRESSEDn:
 								if (optim_warn_flag)
 									warn("o5: outer displacement absolute value from $FFFF8000..$00007FFF optimised to absolute short");
 							}
-							else if (optim_warn_flag)
+							else if (optim_warn_flag && !optimizeOff)
 							{
 								warn("o5: potential outer displacement absolute value from ranging $FFFF8000..$00007FFF optimisation to absolute short");
 							}
@@ -1270,7 +1270,7 @@ CHK_FOR_DISPn:
 						if (optim_warn_flag)
 						warn("o0: absolute value from $FFFF8000..$00007FFF optimised to absolute short");
 					}
-					else if (optim_warn_flag)
+					else if (optim_warn_flag && !optimizeOff)
 					{
 						warn("o0: potential absolute value from $FFFF8000..$00007FFF absolute short optimisation");
 					}

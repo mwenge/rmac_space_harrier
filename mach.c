@@ -362,7 +362,7 @@ int m_lea(WORD inst, WORD siz)
 
 			return OK;
 		}
-		else if (optim_warn_flag)
+		else if (optim_warn_flag && !optimizeOff)
 		{
 			warn("o4: potential lea size(An),An conversion to addq #size,An");
 
@@ -483,7 +483,7 @@ int m_adda(WORD inst, WORD siz)
 					// Immediate is between 1 and 8 so let's convert to addq
 					return m_addq(0b0101000000000000, siz);
 				}
-				else if (optim_warn_flag)
+				else if (optim_warn_flag && !optimizeOff)
 				{
 					warn("o8: potential adda/suba size(An),An conversion to addq/subq #size,An");
 				}
@@ -517,7 +517,7 @@ int m_adda(WORD inst, WORD siz)
 						warn("o9: adda.w/l #x,Ay converted to lea x(Dy),Ay");
 					return return_value;
 				}
-				else if (optim_warn_flag)
+				else if (optim_warn_flag && !optimizeOff)
 				{
 					warn("o9: potential adda.w/l #x,Ay conversion to lea x(Dy),Ay");
 				}
@@ -784,7 +784,7 @@ int m_move(WORD inst, WORD size)
 				warn("o1: move.l #size,dx converted to moveq");
 			return OK;
 		}
-		else if (optim_warn_flag)
+		else if (optim_warn_flag && !optimizeOff)
 		{
 			warn("o1: potential move.l #size,dx conversion to moveq");
 		}
@@ -954,7 +954,7 @@ int m_br(WORD inst, WORD siz)
 
 					return OK;
 				}
-				else if (optim_warn_flag)
+				else if (optim_warn_flag && !optimizeOff)
 				{
 					warn("o2: potential Bcc.w/BSR.w conversion to .s");
 				}
@@ -1201,7 +1201,7 @@ int m_clrd(WORD inst, WORD siz)
 	if (!CHECK_OPTS(OPT_CLR_DX))
 	{
 		inst |= a0reg;
-		if (optim_warn_flag)
+		if (optim_warn_flag && !optimizeOff)
 		{
 			warn("o7: potential clr.l Dx conversion to moveq #0,Dx");
 		}

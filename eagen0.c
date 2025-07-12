@@ -71,7 +71,7 @@ int eaNgen(WORD siz)
 
 					return OK;
 				}
-				if (optim_warn_flag)
+				if (optim_warn_flag && !optimizeOff)
 					warn("o3: potential 0(An) to (An) conversion");
 			}
 
