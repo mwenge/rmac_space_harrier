@@ -2674,10 +2674,10 @@ deposit_immediate_short_with_register:
 					double f = *(double *)&dspImmedEXVAL;
 					// Check direct.c for ossom comments regarding conversion!
 					//N.B.: This is bogus, we need to fix this so it does this the right way... !!! FIX !!!
-					dspImmedEXVAL = ((uint32_t)(int32_t)round(f * (1 << 23))) & 0xFFFFFF;
+					dspImmedEXVAL = ((uint32_t)(int32_t)ROUND(f * (1 << 23))) & 0xFFFFFF;
 					double g;
 					g = f * (1 << 23);
-					g = round(g);
+					g = ROUND(g);
 
 					if ((dspImmedEXVAL & 0xFFFF) == 0)
 					{

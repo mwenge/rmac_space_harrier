@@ -36,7 +36,11 @@
 #include "riscregs.h"
 
 TOKEN exprbuf[128];			// Expression buffer
+#ifdef _ATARI_ST_
+SYM* symbolPtr[10000];		// Symbol pointers table
+#else
 SYM * symbolPtr[1000000];	// Symbol pointers table
+#endif
 static long unused;			// For supressing 'write' warnings
 char buffer[256];			// Scratch buffer for messages
 int largestAlign[3] = { 2, 2, 2 };	// Largest alignment value seen per section

@@ -109,6 +109,17 @@
 
 #endif
 
+#ifdef _ATARI_ST_
+#define ROUND rint
+#define FREXPF frexp
+#define LDEXPF(value, bits) value*(float)(1<<bits)
+#define TRUNCF floor
+#else
+#define ROUND round
+#define FREXPF frexpf
+#define LDEXPF(value, bits) ldexpf(value,bits)
+#define TRUNCF truncf
+#endif
 
 //
 // Endian related, for safe handling of endian-sensitive data
