@@ -736,22 +736,22 @@ reset N      M_AM_NONE       M_AM_NONE       0x4e70              m_self
 
 rol   NBWL   M_DREG          M_DREG          %1110rrr1ss111rrr   m_shr     +
 -     NBWL   M_IMMED         M_DREG          %1110ccc1ss011rrr   m_shi     +
--     NBWL   C_ALTMEM        M_AM_NONE       %1110011111eee000   m_ea      +
+-     NW     C_ALTMEM        M_AM_NONE       %1110011111eee000   m_ea      +
 -     NBWL   M_DREG          M_AM_NONE       %11100011ss011rrS   m_reg
 
 ror   NBWL   M_DREG          M_DREG          %1110rrr0ss111rrr   m_shr     +
 -     NBWL   M_IMMED         M_DREG          %1110ccc0ss011rrr   m_shi     +
--     NBWL   C_ALTMEM        M_AM_NONE       %1110011011eee000   m_ea      +
+-     NW     C_ALTMEM        M_AM_NONE       %1110011011eee000   m_ea      +
 -     NBWL   M_DREG          M_AM_NONE       %11100010ss011rrS   m_reg
 
 roxl  NBWL   M_DREG          M_DREG          %1110rrr1ss110rrr   m_shr     +
 -     NBWL   M_IMMED         M_DREG          %1110ccc1ss010rrr   m_shi     +
--     NBWL   C_ALTMEM        M_AM_NONE       %1110010111eee000   m_ea      +
+-     NW     C_ALTMEM        M_AM_NONE       %1110010111eee000   m_ea      +
 -     NBWL   M_DREG          M_AM_NONE       %11100011ss010rrS   m_reg
 
 roxr  NBWL   M_DREG          M_DREG          %1110rrr0ss110rrr   m_shr     +
 -     NBWL   M_IMMED         M_DREG          %1110ccc0ss010rrr   m_shi     +
--     NBWL   C_ALTMEM        M_AM_NONE       %1110010011eee000   m_ea      +
+-     NW     C_ALTMEM        M_AM_NONE       %1110010011eee000   m_ea      +
 -     NBWL   M_DREG          M_AM_NONE       %11100010ss010rrS   m_reg
 
 rtd   N      M_IMMED         M_AM_NONE       %0100111001110100   m_rtd
