@@ -134,7 +134,7 @@ static int HandleBitmap(void)
 
 	if (!(eattr & DEFINED))
 		AddFixup(FU_QUAD | FU_OBJDATA, sloc, exprbuf);
-	else if (eattr & TDB)
+	else if ((eattr & TDB) && !(eattr & (SDECLLIST | GLOBAL)))
 		MarkRelocatable(cursect, sloc, (eattr & TDB), MQUAD, NULL);
 
 	uint64_t dataAddr = eval & 0xFFFFF8;
