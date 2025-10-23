@@ -144,7 +144,7 @@ enum
 
 // Prototypes
 int dsp_amode(int maxea);
-LONG parmoves(WORD dest);
+LONG parmoves(WORD dest, int menmonic);
 int dsp_tcc4(LONG inst);
 
 #endif // __DSP56K_AMODE_H__

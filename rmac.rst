@@ -38,8 +38,8 @@ for their work. Then, more than 20 years later, because there was still a need f
 such an assembler and what was available wasn't up to expectations, Subqmod
 and eventually the rmac authors continued work on the freely released source, adding Jaguar
 extensions and fixing bugs. Over time the assembler has been extended by adding
-support for Motorola's 68020/30/40/60, 68881/2, DSP56001 CPUs as well as Atari's
-Object Processor (OP) found on the Atari Jaguar.
+support for Motorola's 68020/30/40/60, 68881/2, DSP56001 CPUs, Atari's
+Object Processor (OP) found on the Atari Jaguar, as well as MOS 6502.
 
 RMAC is intended to be used by programmers who write mostly in assembly language.
 It was not originally a back-end to a C compiler, therefore it

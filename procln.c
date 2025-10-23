@@ -752,7 +752,7 @@ When checking to see if it's already been equated, issue a warning.
 				{
 					destination_register = 0;
 				}
-				if ((parcode = parmoves(destination_register)) == ERROR)
+				if ((parcode = parmoves(destination_register, state)) == ERROR)
 					goto loop;
 			}
 			else

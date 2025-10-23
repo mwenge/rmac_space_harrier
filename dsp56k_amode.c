@@ -7,6 +7,9 @@
 //
 
 #include "dsp56k_amode.h"
+#define DEF_DSP
+#include "dsp56kkw.h"
+#undef DEF_DSP
 #include "error.h"
 #include "token.h"
 #include "expr.h"
@@ -2517,7 +2520,7 @@ LONG checkea_full(const uint32_t termchar, const int strings)
 // dest=destination register from the main opcode. This must not be the same
 // as D1 or D2 and that even goes for stuff like dest=A, D1=A0/1/2!!!
 //
-LONG parmoves(WORD dest)
+LONG parmoves(WORD dest, int mnemonic)
 {
 	int force_imm;          // Addressing mode force operator
 	int immreg;             // Immediate register destination
@@ -2555,7 +2558,12 @@ LONG parmoves(WORD dest)
 			return error("expected comma");
 
 		if (!((*tok >= REG56_X0 && *tok <= REG56_N7) || (*tok >= REG56_R0 && *tok <= REG56_R7) || (*tok >= REG56_A0 && *tok <= REG56_A2)))
-			return error("expected x0,x1,y0,y1,a0,b0,a2,b2,a1,b1,a,b,r0-r7,n0-n7 after immediate");
+			if (mnemonic != DSP_MOVE)
+				// TODO: Check if this error is really only about movec, i.e. the case below. It looks like it, but not 100% sure
+				//       (if that's the case, then parmoves() does not need "mnemonic" any more - for now...)
+				return error("expected x0,x1,y0,y1,a0,b0,a2,b2,a1,b1,a,b,r0-r7,n0-n7 after immediate");
+			else
+				return error("move #xxx,mn not allowed, please use movec instead");
 
 		D1 = *tok++;
 		immreg = SDreg(D1);
