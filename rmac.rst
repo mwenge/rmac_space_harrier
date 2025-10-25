@@ -435,6 +435,7 @@ necessary to make other assemblers' source code assemble.
 * Conditional assembly directives are called **if**, **else** and **endif**.
   Devpac and vasm call these
   **ifne**, **ifeq** (etc.), and **endc**.
+* **ifd** is **if ^^defined^^.
 * The tilde (~) character is an operator, and back-quote (`) is an illegal character.
   AS68 permitted the tilde and back-quote characters in symbols.
 * There are no equivalents to org or section directives apart from .text, .data, .bss.

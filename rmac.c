@@ -394,8 +394,9 @@ int Process(int argc, char ** argv)
 	Init6502();						// 6502 assembler
 	
 	// Make our presence known
-	sy = NewSymbol("_RMAC_", LABEL, 0);
-	sy->svalue = (MAJOR<<24)|(MINOR<<16)|((PATCH/10)<<8)|(PATCH%10);
+	sloc = (MAJOR << 24) | (MINOR << 16) | ((PATCH / 10) << 8) | (PATCH % 10);	// Temporarily override 'sloc' so we can give the symbol the value we want
+	HandleLabel("_RMAC_", 0);
+	sloc = 0;						// Back to normal
 
 	// Process command line arguments and assemble source files
 	for(argno=0; argno<argc; argno++)

@@ -886,9 +886,7 @@ int HandleLabel(char * label, int labelType)
 
 	lab_sym = symbol;
 
-	// Yes, our CS professors told us to write checks for equality this way,
-	// but damn, it hurts my brain every time I look at it. :-/
-	if (0 == environment)
+	if (environment == 0)
 		curenv++;
 
 	// Make label global if it has a double colon
