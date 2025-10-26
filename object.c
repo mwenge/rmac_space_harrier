@@ -102,7 +102,6 @@ uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 		// Modify the flag word for this
 		if (*s)
 		{
-			//printf("%s '%i' - will write extended symbol\n", sym->sname,s[0]);
 			uint8_t *buf2 = buf + 6;
 
 			for(i=8; i<8+14 && *s; i++)

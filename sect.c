@@ -294,7 +294,9 @@ int AddFixup(uint32_t attr, uint32_t loc, TOKEN * fexpr)
 	{
 		attr |= FU_56001;
 		// Save the exact spot in this chunk where the fixup should go
-		_orgaddr = chptr - scode->chptr + scode->chloc;
+		_orgaddr = 0;
+		if (scode)	// Guard against uninitialised org address
+			_orgaddr = chptr - scode->chptr + scode->chloc;
 	}
 
 	// Allocate space for the fixup + any expression
