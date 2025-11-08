@@ -1199,6 +1199,8 @@ Directives relating to the 6502 are described in the chapter on `6502 Support`_.
 
    In this example, *spf_em_colour* and *spf_emx_colour* will have the same value.
 
+   Note: currently this does not work as advertised for 56001 structs.
+
 **.comm** *symbol*, *expression*
 
    Specifies a label and the size of a common region. The label is made global,
@@ -1254,6 +1256,20 @@ Directives relating to the 6502 are described in the chapter on `6502 Support`_.
 
    Switch to Jaguar DSP assembly mode. This directive must be used
    within the TEXT or DATA segments.
+
+**.dsm** *expression*
+
+    Only working for 56001 mode.
+
+    The DSM directive reserves a block of memory the length of which in words is equal to
+    the value of *expression*.If the runtime location counter is not zero, this directive first
+    advances the runtime location counter to a base address that is a multiple of 2^k, where
+    2^k >= *expression*.
+    
+    *label*, if present, will be assigned the value of the runtime location counter after a valid
+    base address has been established.
+    
+    This directive should be directly equivalent to Motorola's reference 56001 assembler.
 
 **.init**\ [.\ *size*] [#\ *expression*,]\ *expression*\ [.\ *size*] [,...]
 
