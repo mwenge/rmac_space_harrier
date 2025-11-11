@@ -1050,12 +1050,14 @@ Directives relating to the 6502 are described in the chapter on `6502 Support`_.
    Therefore, to align GPU/DSP code, align the current section before and
    after the GPU/DSP code.
 
-**.align** *expression*
+**.align** *expression* [, *value*]
 
   A generalised version of the above directives, this will align the program
   counter to the boundary of the specified value. Note that there is not much
   error checking happening (only values 0 and 1 are rejected). Also note that
   in DSP56001 mode the align value is assumed to be in DSP words, i.e. 24 bits.
+  Additionally, it is possible to supply a 16-bit *value* which is used to
+  fill the gap.
 
 **.assert** *expression* [,\ *expression*...]
 

@@ -1,5 +1,6 @@
 //
 // RMAC - Renamed Macro Assembler for all Atari computers
+// RMAC - Renamed Macro Assembler for all Atari computers
 // DIRECT.C - Directive Handling
 // Copyright (C) 199x Landon Dyer, 2011-2025 Reboot and Friends
 // RMAC derived from MADMAC v1.07 Written by Landon Dyer, 1986
@@ -876,13 +877,37 @@ int d_align(void)
 {
 	unsigned bytesToSkip;
 	uint64_t eval;
+	uint64_t fill_value = 0;
 
 	if (abs_expr(&eval) != OK)
+	{
 		return 0;
+	}
 
 	if (eval < 2)
 	{
 		return error("Invalid .align value specified");
+	}
+
+	if (*tok != EOL)
+	{
+		if (*tok++ != ',')
+		{
+			return error("expected comma or nothing after first parameter");
+		}
+		if (abs_expr(&fill_value) != OK)
+		{
+			return 0;
+		}
+		if (fill_value > 0xffff)
+		{
+			return error(".align fill value must be 16 bit");
+		}
+	}
+
+	if (ErrorIfNotAtEOL())
+	{
+		return 0;
 	}
 
 	if (dsp56001)
@@ -897,7 +922,19 @@ int d_align(void)
 	{
 		if ((scattr & SBSS) == 0)
 		{
-			D_ZEROFILL(bytesToSkip);
+			if (!fill_value)
+			{
+				D_ZEROFILL(bytesToSkip);
+			}
+			else
+			{
+				dep_block(bytesToSkip / 2, SIZW, fill_value, (DEFINED | ABS), NULL);
+				// TODO perhaps we should force even sizes?
+				if (bytesToSkip & 1)
+				{
+					D_byte(fill_value >> 8);
+				}
+			}
 		}
 		else
 		{
@@ -1215,7 +1252,7 @@ int d_ds(WORD siz)
 	DEBUG { printf("Directive: .ds.[size] = %u, sloc = $%X\n", siz, sloc); }
 
 	uint64_t eval;
-    WORD eattr;
+	WORD eattr;
 
 	if ((cursect & (M6502 | M56KPXYL)) == 0)
 	{
@@ -1304,7 +1341,7 @@ int d_dsm(WORD siz)
 	uint64_t eval;
 
 	if (abs_expr(&eval) != OK)
- 		return 0;
+		return 0;
 
 	// Round up to the next highest power of 2
 	// Nicked from https://graphics.stanford.edu/~seander/bithacks.html#RoundUpPowerOf2
@@ -1695,8 +1732,8 @@ int d_dcb(WORD siz)
 
 	dep_block((uint32_t)evalc, siz, (uint32_t)eval, eattr, exprbuf);
 
-    ErrorIfNotAtEOL();
-    return 0;
+	ErrorIfNotAtEOL();
+	return 0;
 }
 
 
