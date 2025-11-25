@@ -716,6 +716,14 @@ When checking to see if it's already been equated, issue a warning.
 				if ((operands = dsp_amode(4)) == ERROR)
 					goto loop;
 
+				if (operands > 2 && (md->mnfunc == dsp_movep_ea || md->mnfunc == dsp_movep_reg))
+				{
+					// Catch any suprious operands at the end of movep here,
+					// as it's not easy to do during tokenising
+					error("garbage found at end of movep");
+					goto loop;
+				}
+
 				if (operands == 4)
 				{
 					dsp_tcc4(md->mninst);

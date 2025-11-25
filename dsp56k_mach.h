@@ -19,6 +19,8 @@ extern unsigned int dsp_orgseg;
 
 // Exported functions
 extern int dsp_mult(LONG inst);
+extern int dsp_movep_ea(LONG inst);
+extern int dsp_movep_reg(LONG inst);
 
 #endif // __DSP56KMACH_H__
 

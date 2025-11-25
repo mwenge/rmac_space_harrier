@@ -1359,7 +1359,7 @@ int dsp_movep_ea(LONG inst)
 
 	if (am == M_DSPPP)
 	{
-		if (exattr2&DEFINED)
+		if (exattr2 & DEFINED)
 		{
 			inst |= (exval2 & 0x3F);
 			D_dsp(inst);
