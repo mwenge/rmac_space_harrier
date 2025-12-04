@@ -435,7 +435,7 @@ necessary to make other assemblers' source code assemble.
 * Conditional assembly directives are called **if**, **else** and **endif**.
   Devpac and vasm call these
   **ifne**, **ifeq** (etc.), and **endc**.
-* **ifd** is **if ^^defined^^.
+* **ifd** is **if ^^defined**.
 * The tilde (~) character is an operator, and back-quote (`) is an illegal character.
   AS68 permitted the tilde and back-quote characters in symbols.
 * There are no equivalents to org or section directives apart from .text, .data, .bss.
@@ -1501,16 +1501,32 @@ Directives relating to the 6502 are described in the chapter on `6502 Support`_.
 
    Sets ST executable .PRG field *PRGFLAGS* to *value*. *PRGFLAGS* is a bit field defined as follows:
 
-============ ======  =======
+================= ======= ===========================================================
 Definition   Bit(s)  Meaning
-============ ======  =======
-PF_FASTLOAD  0       If set, clear only the BSS area on program load, otherwise clear the entire heap.
-PF_TTRAMLOAD 1       If set, the program may be loaded into alternative RAM, otherwise it must be loaded into standard RAM.
-PF_TTRAMMEM  2       If set, the program's Malloc() requests may be satisfied from alternative RAM, otherwise they must be satisfied from standard RAM.
+================= ======= ===========================================================
+PF_FASTLOAD       0       If set, clear only the BSS area on program load,
+                          otherwise clear the entire heap.
+PF_TTRAMLOAD      1       If set, the program may be loaded into alternative RAM,
+                          otherwise it must be loaded into standard RAM.
+PF_TTRAMMEM       2       If set, the program's Malloc() requests may be satisfied
+                          from alternative RAM, otherwise they must be satisfied
+                          from standard RAM.
 --           3       Currently unused.
-See left.    4 & 5   If these bits are set to 0 (PF_PRIVATE), the processes' entire memory space will be considered private (when memory protection is enabled).If these bits are set to 1 (PF_GLOBAL), the processes' entire memory space will be readable and writable by any process (i.e. global).If these bits are set to 2 (PF_SUPERVISOR), the processes' entire memory space will only be readable and writable by itself and any other process in supervisor mode.If these bits are set to 3 (PF_READABLE), the processes' entire memory space will be readable by any application but only writable by itself.
+See left.         4 & 5   If these bits are set to 0 (PF_PRIVATE), the processes'
+                          entire memory space will be
+                          considered private (when memory protection is enabled).
+                          If these bits are set to 1 (PF_GLOBAL), 
+                          the processes' entire memory space will be readable and
+                          writable by any process (i.e. global).
+                          If these bits are set to 2 (PF_SUPERVISOR), the processes'
+                          entire memory space will only be readable
+                          and writable by itself
+                          and any other process in supervisor mode.
+                          If these bits are set to 3 (PF_READABLE),
+                          the processes' entire memory space will
+                          be readable by any application but only writable by itself.
 --           6-15    Currently unused.
-============ ======  =======
+================= ======= ===========================================================
 
 **.regequ** *expression*
    Essentially the same as **.EQUR.** Included for compatibility with the GASM
