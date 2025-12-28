@@ -5,8 +5,6 @@
 // RMAC derived from MADMAC v1.07 Written by Landon Dyer, 1986
 // Source utilised with the kind permission of Landon Dyer
 //
-// Contributors: James Hammons, George Nakos, Graeme Hinchliffe, SCPCD, SainT
-//
 
 #ifndef __VERSION_H__
 #define __VERSION_H__

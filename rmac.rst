@@ -1502,7 +1502,7 @@ Directives relating to the 6502 are described in the chapter on `6502 Support`_.
    Sets ST executable .PRG field *PRGFLAGS* to *value*. *PRGFLAGS* is a bit field defined as follows:
 
 ================= ======= ===========================================================
-Definition   Bit(s)  Meaning
+Definition        Bit(s)  Meaning
 ================= ======= ===========================================================
 PF_FASTLOAD       0       If set, clear only the BSS area on program load,
                           otherwise clear the entire heap.
@@ -1511,7 +1511,7 @@ PF_TTRAMLOAD      1       If set, the program may be loaded into alternative RAM
 PF_TTRAMMEM       2       If set, the program's Malloc() requests may be satisfied
                           from alternative RAM, otherwise they must be satisfied
                           from standard RAM.
---           3       Currently unused.
+--                3       Currently unused.
 See left.         4 & 5   If these bits are set to 0 (PF_PRIVATE), the processes'
                           entire memory space will be
                           considered private (when memory protection is enabled).
@@ -1525,7 +1525,7 @@ See left.         4 & 5   If these bits are set to 0 (PF_PRIVATE), the processes
                           If these bits are set to 3 (PF_READABLE),
                           the processes' entire memory space will
                           be readable by any application but only writable by itself.
---           6-15    Currently unused.
+--                6-15    Currently unused.
 ================= ======= ===========================================================
 
 **.regequ** *expression*

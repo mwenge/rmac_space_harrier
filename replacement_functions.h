@@ -1,5 +1,5 @@
-#ifndef __DIRENT_LOSE_H__
-#define __DIRENT_LOSE_H__
+#ifndef __REPLACEMENT_FUNCTIONS_H__
+#define __REPLACEMENT_FUNCTIONS_H__
 
 #if defined(WIN32) || defined(WIN64)
 
@@ -15,4 +15,10 @@ int closedir(DIR *);
 
 #endif
 
-#endif	// __DIRENT_LOSE_H__
+#if !defined(WIN32) && !defined(WIN64)
+#ifndef strdup
+char __attribute__((weak)) *strdup(const char *str);
+#endif
+#endif
+
+#endif	// __REPLACEMENT_FUNCTIONS_H__

@@ -1,6 +1,5 @@
 //
 // RMAC - Renamed Macro Assembler for all Atari computers
-// RMAC - Renamed Macro Assembler for all Atari computers
 // DIRECT.C - Directive Handling
 // Copyright (C) 199x Landon Dyer, 2011-2025 Reboot and Friends
 // RMAC derived from MADMAC v1.07 Written by Landon Dyer, 1986

@@ -39,6 +39,7 @@
 					<Define>WIN64</Define>
 				</Defines>
 				<ForceIncludes></ForceIncludes>
+				<PrioritiseFiles></PrioritiseFiles>
 			</ConfigAndPlatform>
 			<Config>
 				<Name>Debug</Name>
@@ -78,10 +79,10 @@
 				<Path>direct.h</Path>
 			</File>
 			<File>
-				<Path>dirent_lose.c</Path>
+				<Path>replacement_functions.c</Path>
 			</File>
 			<File>
-				<Path>dirent_lose.h</Path>
+				<Path>replacement_functions.h</Path>
 			</File>
 			<File>
 				<Path>dsp56k.c</Path>
@@ -162,9 +163,6 @@
 				<Path>mark.h</Path>
 			</File>
 			<File>
-				<Path>multidiff.bat</Path>
-			</File>
-			<File>
 				<Path>object.c</Path>
 			</File>
 			<File>
@@ -217,6 +215,57 @@
 			</File>
 			<File>
 				<Path>version.h</Path>
+			</File>
+			<File>
+				<Path>56kregs.h</Path>
+			</File>
+			<File>
+				<Path>56k_pipeline_build.bat</Path>
+			</File>
+			<File>
+				<Path>6502kw.h</Path>
+			</File>
+			<File>
+				<Path>6502regs.h</Path>
+			</File>
+			<File>
+				<Path>68kregs.h</Path>
+			</File>
+			<File>
+				<Path>68ktab.h</Path>
+			</File>
+			<File>
+				<Path>build.bat</Path>
+			</File>
+			<File>
+				<Path>dsp56kkw.h</Path>
+			</File>
+			<File>
+				<Path>dsp56kmntab.h</Path>
+			</File>
+			<File>
+				<Path>dsp56ktab.h</Path>
+			</File>
+			<File>
+				<Path>kwtab.h</Path>
+			</File>
+			<File>
+				<Path>makefile.mac</Path>
+			</File>
+			<File>
+				<Path>mntab.h</Path>
+			</File>
+			<File>
+				<Path>opkw.h</Path>
+			</File>
+			<File>
+				<Path>risckw.h</Path>
+			</File>
+			<File>
+				<Path>riscregs.h</Path>
+			</File>
+			<File>
+				<Path>unarytab.h</Path>
 			</File>
 		</Children>
 	</Workspace>

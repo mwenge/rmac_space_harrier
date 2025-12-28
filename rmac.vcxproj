@@ -23,7 +23,7 @@
     <ClCompile Include="amode.c" />
     <ClCompile Include="debug.c" />
     <ClCompile Include="direct.c" />
-    <ClCompile Include="dirent_lose.c" />
+    <ClCompile Include="replacement_functions.c" />
     <ClCompile Include="dsp56k.c" />
     <ClCompile Include="dsp56k_amode.c" />
     <ClCompile Include="dsp56k_mach.c" />

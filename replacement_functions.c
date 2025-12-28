@@ -13,7 +13,7 @@
 // too.  :-/  But that will never happen, right?  ;-)
 //
 
-#include "dirent_lose.h"
+#include "replacement_functions.h"
 
 #define VC_EXTRALEAN
 #define WIN32_LEAN_AND_MEAN
@@ -33,4 +33,28 @@ int closedir(DIR * dir)
 	return 0;
 }
 
+#endif
+
+// Since strdup() is being deprecated we might as well have a drop-in replacement here
+
+#include <stdlib.h>
+#include <string.h>
+
+#if !defined(WIN32) && !defined(WIN64)
+#ifndef strdup
+char __attribute__((weak)) *strdup(const char *str)
+{
+	if (!str) return 0;
+
+	int len = strlen(str) + 1;
+	char *buf = malloc(len);
+
+	if (buf)
+    {
+		memset(buf, 0, len);
+		memcpy(buf, str, len - 1);
+    }
+	return buf;
+}
+#endif
 #endif

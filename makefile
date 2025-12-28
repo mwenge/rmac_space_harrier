@@ -10,9 +10,9 @@ RM = /bin/rm -f
 CC = $(CROSS)gcc
 HOSTCC = gcc
 
-CFLAGS = -std=$(STD) -D__GCCUNIX__ -I. -O2
+CFLAGS = -g -std=$(STD) -D_DEFAULT_SOURCE -D__GCCUNIX__ -I. -O2
 
-OBJS = 6502.o amode.o debug.o direct.o dsp56k.o dsp56k_amode.o dsp56k_mach.o eagen.o error.o expr.o fltpoint.o listing.o mach.o macro.o mark.o object.o op.o procln.o riscasm.o rmac.o sect.o symbol.o token.o dirent_lose.o
+OBJS = 6502.o amode.o debug.o direct.o dsp56k.o dsp56k_amode.o dsp56k_mach.o eagen.o error.o expr.o fltpoint.o listing.o mach.o macro.o mark.o object.o op.o procln.o riscasm.o rmac.o sect.o symbol.o token.o replacement_functions.o
 
 #
 # Build everything
@@ -140,11 +140,11 @@ riscasm.o: riscasm.c riscasm.h rmac.h symbol.h amode.h direct.h token.h \
  error.h expr.h mark.h procln.h sect.h risckw.h kwtab.h
 rmac.o: rmac.c rmac.h symbol.h 6502.h debug.h direct.h token.h error.h \
  expr.h listing.h mark.h macro.h object.h procln.h riscasm.h sect.h \
- version.h
+ version.h replacement_functions.h
 sect.o: sect.c sect.h rmac.h symbol.h riscasm.h 6502.h direct.h token.h \
  error.h expr.h listing.h mach.h mark.h riscregs.h
 symbol.o: symbol.c symbol.h error.h rmac.h listing.h object.h procln.h \
  token.h
 token.o: token.c token.h rmac.h symbol.h direct.h error.h macro.h \
  procln.h sect.h riscasm.h kwtab.h unarytab.h
-dirent_lose.o: dirent_lose.h
+replacement_functions.o: replacement_functions.h

@@ -160,10 +160,11 @@ riscasm.o: riscasm.c riscasm.h rmac.h symbol.h amode.h direct.h token.h \
  error.h expr.h mark.h procln.h sect.h risckw.h kwtab.h
 rmac.o: rmac.c rmac.h symbol.h 6502.h debug.h direct.h token.h error.h \
  expr.h listing.h mark.h macro.h object.h procln.h riscasm.h sect.h \
- version.h
+ version.h replacement_functions.h
 sect.o: sect.c sect.h rmac.h symbol.h riscasm.h 6502.h direct.h token.h \
  error.h expr.h listing.h mach.h mark.h riscregs.h
 symbol.o: symbol.c symbol.h error.h rmac.h listing.h object.h procln.h \
  token.h
 token.o: token.c token.h rmac.h symbol.h direct.h error.h macro.h \
  procln.h sect.h riscasm.h kwtab.h unarytab.h
+replacement_functions.o: replacement_functions.h 

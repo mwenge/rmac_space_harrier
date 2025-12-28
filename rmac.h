@@ -15,6 +15,7 @@
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include "replacement_functions.h"
 
 //
 // TARGET SPECIFIC BUILD SETTINGS
@@ -22,7 +23,6 @@
 #if defined(WIN32) || defined(WIN64)
 	#include <io.h>
 	#include <fcntl.h>
-	#include "dirent_lose.h"
 	// Release platform - windows
 	#define PLATFORM        "Win32"
 	#define _OPEN_FLAGS     _O_TRUNC|_O_CREAT|_O_BINARY|_O_RDWR
