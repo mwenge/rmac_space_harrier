@@ -40,7 +40,7 @@ int closedir(DIR * dir)
 #include <stdlib.h>
 #include <string.h>
 
-#if !defined(WIN32) && !defined(WIN64)
+#if !defined(WIN32) && !defined(WIN64) && !defined(_ATARI_ST_)
 #ifndef strdup
 char __attribute__((weak)) *strdup(const char *str)
 {

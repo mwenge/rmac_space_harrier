@@ -15,7 +15,7 @@ int closedir(DIR *);
 
 #endif
 
-#if !defined(WIN32) && !defined(WIN64)
+#if !defined(WIN32) && !defined(WIN64) && !defined(_ATARI_ST_)
 #ifndef strdup
 char __attribute__((weak)) *strdup(const char *str);
 #endif

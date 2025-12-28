@@ -6,7 +6,7 @@
 
 STD := c99
 
-GCC_ROOT = /c/svn/browncc11.1
+GCC_ROOT = browncc11.1
 RM = /bin/rm -f
 CC = $(GCC_ROOT)/bin/m68k-atarisuperbrown-elf-gcc.exe
 LIBPATH=$(GCC_ROOT)/lib
@@ -130,7 +130,7 @@ direct.o: direct.c direct.h rmac.h symbol.h token.h 6502.h amode.h \
  riscasm.h sect.h kwtab.h 56kregs.h riscregs.h
 dsp56k.o: dsp56k.c rmac.h symbol.h dsp56k.h sect.h riscasm.h
 dsp56k_amode.o: dsp56k_amode.c dsp56k_amode.h rmac.h symbol.h amode.h \
- error.h token.h expr.h procln.h sect.h riscasm.h kwtab.h mntab.h
+ error.h token.h expr.h procln.h sect.h riscasm.h kwtab.h mntab.h dsp56kkw.h
 dsp56k_mach.o: dsp56k_mach.c dsp56k_mach.h rmac.h symbol.h dsp56k_amode.h \
  amode.h direct.h token.h dsp56k.h sect.h riscasm.h error.h kwtab.h \
  dsp56ktab.h
