@@ -1241,6 +1241,8 @@ DEBUG { printf("TokenizeLine: Calling fpop() from SRC_IFILE...\n"); }
 						{
 							*tk.u32++ = sy->svalue;
 							stuffnull = 0;
+							if (v)			// Record attribute token (if any)
+								*tk.u32++ = (TOKEN)v;
 							continue;
 						}
 					}
