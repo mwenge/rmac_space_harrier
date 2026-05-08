@@ -881,7 +881,7 @@ int HandleLabel(char * label, int labelType)
 	// Put symbol in "order of definition" list if it's not already in it
 	AddToSymbolDeclarationList(symbol);
 
-	if (orgactive)
+	if (orgactive && !m6502)
 	{
 		symbol->svalue = orgaddr;
 		symbol->sattr |= ABS | DEFINED | EQUATED;
