@@ -167,6 +167,7 @@ void DisplayHelp(void)
 		"                    e: ELF\n"
 		"                    p: P56 (use this for DSP56001 only)\n"
 		"                    l: LOD (use this for DSP56001 only)\n"
+		"                    s: Motorola S-record (6502 only)\n"
 		"                    x: com/exe/xex (Atari 800)\n"
 		"                    r: absolute address\n"
 		"  -g                Output source level debug information (BSD object.\n"
@@ -486,6 +487,10 @@ int Process(int argc, char ** argv)
                 case 'p':           // -fp = P56
                 case 'P':
                     obj_format = P56;
+					break;
+				case 's':			// -fs = SRECORD
+				case 'S':
+					obj_format = SRECORD;
 					break;
 				case 'x':			// -fx = COM/EXE/XEX
 				case 'X':

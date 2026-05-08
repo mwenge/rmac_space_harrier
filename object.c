@@ -938,7 +938,7 @@ for(int j=0; j<i; j++)
 	}
 	else if (obj_format == RAW)
 	{
-		if (!org68k_active && used_architectures & (!(M6502 | M56001P | M56001X | M56001Y | M56001L)))
+		if (!org68k_active && used_architectures & (~(M6502 | M56001P | M56001X | M56001Y | M56001L)))
 			return error("cannot output absolute binary without a starting address (.org or command line)");
 
 		if (used_architectures & M6502)
@@ -982,6 +982,18 @@ for(int j=0; j<i; j++)
 		// Write out the header + text & data + symbol table (if any)
 		unused = write(fd, buf, tds);
 
+	}
+	else if (obj_format == SRECORD)
+	{
+		if (!org68k_active && used_architectures & (~(M6502 | M56001P | M56001X | M56001Y | M56001L)))
+			return error("cannot output absolute binary without a starting address (.org or command line)");
+
+		if (!(used_architectures & M6502))
+		{
+			return error("S-record format only availble for 6502 target (for now)");
+		}
+
+		m6502srecord(fd);
 	}
 	return 0;
 }

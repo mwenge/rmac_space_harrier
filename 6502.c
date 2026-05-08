@@ -25,7 +25,8 @@
 #define DECL_REG65
 #include "6502regs.h"
 
-#define	UPSEG_SIZE	0x10010L // size of 6502 code buffer, 64K+16bytes
+#define	UPSEG_SIZE	0x10010L	// size of 6502 code buffer, 64K+16bytes
+#define	BPL	32					// #bytes per S-record output line
 
 // Internal vars
 static uint16_t orgmap[1024][2];		// Mark all 6502 org changes
@@ -571,8 +572,10 @@ void m6502obj(int ofd)
 }
 
 
+//
 // Write raw 6502 org'd code.
 // Super copypasta'd from above function
+//
 void m6502raw(int ofd)
 {
 	CHUNK * ch = sect[M6502].scode;
@@ -587,6 +590,102 @@ void m6502raw(int ofd)
 	{
 		// Write the segment data
 		uint32_t unused = write(ofd, p + l[0], l[1] - l[0]);
+	}
+}
+
+
+//
+// Generate 6502 Motorola S-record output file.
+// Again, copypasta'd from m6502obj
+//
+void m6502srecord(int ofd)
+{
+	uint32_t unused;
+
+	CHUNK *ch = sect[M6502].scode;
+
+	// If no 6502 code was generated, bail out
+	if ((ch == NULL) || (ch->challoc == 0))
+		return;
+
+	register uint8_t *p = ch->chptr;
+	int i, j, chksum, a;
+	char oln[256], *d;
+	char *buf;
+	int bufsiz;
+	char *htab = "0123456789abcdef";	// Hex character table
+
+	for (uint16_t *l = &orgmap[0][0]; l < currentorg; l += 2)
+	{
+		int c;
+		int end_address;
+		end_address = l[1];
+		if (end_address == 0)
+		{
+			// Since we got to here, we assume that someone wrote
+			// up to $ffff and sloc wrapped to 0. So let's
+			// at least change the end address so the for below will work
+			end_address = 0x10000;
+		}
+		for (c = l[0]; c < end_address; c++)
+			if (p[c] != 0) goto dump_it;
+		continue;						// Skip empty segments
+
+	dump_it:
+		// Note (ggn): the original CONV65 source had this limitation
+		// where it'd write the records in chunks of 256 bytes.
+		// Not yet sure if this is a limitation of the format or
+		// if it was convenient for lmd, as the original mac output
+		// format the file was cut into 256 byte chunks.
+		// But for now this will do.
+		for (c = l[0]; c < end_address;)
+		{
+			buf = p + c;
+			bufsiz = 256;
+			if (end_address - c < 256)
+			{
+				bufsiz = end_address - c;
+			}
+
+			for (i = 0; i < bufsiz;)
+			{
+				strcpy(oln, "S1nnaaaa");
+				d = oln + 8;
+				chksum = 0;
+
+				a = c;
+				for (j = 0; (i < bufsiz) && (j < BPL); ++j)
+				{
+					chksum += (buf[i] & 0xff);
+					*d++ = htab[(buf[i] >> 4) & 0xf];
+					*d++ = htab[buf[i] & 0xf];
+					++i;
+					++c;
+				}
+				j += 3;
+
+				chksum += a & 0xff;
+				chksum += (a >> 8) & 0xff;
+				chksum += j;
+				chksum = (~chksum) & 0xff;
+
+				oln[2] = htab[(j >> 4) & 0xf];
+				oln[3] = htab[j & 0xf];
+				oln[4] = htab[(a >> 12) & 0xf];
+				oln[5] = htab[(a >> 8) & 0xf];
+				oln[6] = htab[(a >> 4) & 0xf];
+				oln[7] = htab[a & 0xf];
+				*d++ = htab[(chksum >> 4) & 0xf];
+				*d++ = htab[chksum & 0xf];
+#ifdef ST
+				*d++ = '\r';
+#endif
+				*d++ = '\n';
+				*d++ = '\0';
+
+				unused=write(ofd, &oln[0], (long)strlen(oln));
+			}
+		}
 	}
 }
 
