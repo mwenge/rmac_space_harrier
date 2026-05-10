@@ -35,14 +35,17 @@ int closedir(DIR * dir)
 
 #endif
 
-// Since strdup() is being deprecated we might as well have a drop-in replacement here
+// Since strdup() is being deprecated we might as well have a drop-in replacement here.
+// I am not really sure how to handle this since every compiler in any system has their
+// own preference. Also, it appears that the strdup family of functions was re-added
+// in the c23 standard (not prepared to face the mess in the codebase that this change
+// will bring). So we'll leave it like this for now and see how it goes...
 
 #include <stdlib.h>
 #include <string.h>
 
-#if !defined(WIN32) && !defined(WIN64) && !defined(_ATARI_ST_)
-#ifndef strdup
-char __attribute__((weak)) *strdup(const char *str)
+#if !defined(_MSC_VER) && !defined(_ATARI_ST_)
+char *strdup(const char *str)
 {
 	if (!str) return 0;
 
@@ -56,5 +59,4 @@ char __attribute__((weak)) *strdup(const char *str)
     }
 	return buf;
 }
-#endif
 #endif
