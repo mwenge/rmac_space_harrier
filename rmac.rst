@@ -4,8 +4,8 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.4.12
-==============
+version 2.5.0
+=============
 
 © and notes
 ===========
@@ -17,7 +17,7 @@ the accuracy of printed or duplicated material after the date of publication and
 disclaims liability for changes, errors or omissions.*
 
 
-*Copyright © 2011-2025, the rmac authors*
+*Copyright © 2011-2026, the rmac authors*
 
 *All rights reserved.*
 
