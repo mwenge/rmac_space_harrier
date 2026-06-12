@@ -948,7 +948,7 @@ IS_SUPPRESSEDn:
 			// has to be maintained of course, otherwise we might be led into false conclusions).
 			TOKEN *look_ahead = tok;
 			int parenthesis_level = 1;	// We count the opening parenthesis so we're not at level 0
-			int this_is_an_expression = 0;
+			int this_is_an_expression = 1;
 			while (1)
 			{
 				if (*look_ahead == EOL)
@@ -967,7 +967,6 @@ IS_SUPPRESSEDn:
 						if ((look_ahead[1] >= REG68_A0 && look_ahead[1] <= REG68_A7) || look_ahead[1] == REG68_PC)
 						{
 							tok--;						// Rewind token pointer to start of parenthesis
-							this_is_an_expression = 1;
 							break;
 						}
 					}
@@ -978,6 +977,7 @@ IS_SUPPRESSEDn:
 				if (*look_ahead == ',' || (*look_ahead >= REG68_A0 && *look_ahead <= REG68_A7))
 				{
 					// Nope, this is a different case, abort
+					this_is_an_expression = 0;
 					break;
 				}
 				if (*look_ahead == ')')
@@ -987,15 +987,19 @@ IS_SUPPRESSEDn:
 					if (look_ahead[1] == DOTW || look_ahead[1] == DOTL)
 					{
 						tok--;
-						this_is_an_expression = 1;
+						break;
+					}
+					if (parenthesis_level == 0)
+					{
+						tok--;
 						break;
 					}
 					look_ahead++;
 					continue;
 				}
-				if (*look_ahead == ACONST || *look_ahead == FCONST)
+				if (*look_ahead == ACONST || *look_ahead == FCONST || *look_ahead == CONST || *look_ahead == SYMBOL)
 				{
-					look_ahead += 3;	// Skip all the data associated with ACONST
+					look_ahead += 3;	// Skip all the data associated with constants or symbols
 					continue;
 				}
 
@@ -1004,6 +1008,16 @@ IS_SUPPRESSEDn:
 
 			if (expr(AnEXPR, &AnEXVAL, &AnEXATTR, &AnESYM) != OK)
 				return ERROR;
+			if (this_is_an_expression)
+			{
+				goto CHK_FOR_DISPn;
+			}
+			else if (*tok == ')')
+			{
+				// This is here to address a very edge case that looks like
+				// ((sinres/turbres)*2)(a0). Not very scientific but it works for now...
+				tok++;
+			}
 
 			// It could be that this is really just an expression prefixing a
 			// register as a displacement...
