@@ -4,7 +4,7 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.5.0
+version 2.5.2
 =============
 
 © and notes
@@ -124,6 +124,7 @@ Switch               Description
 -fe                  ELF output object file format.
 -fr                  Absolute address. Source code is required to have one .org statement.
 -fx                  Atari 800 com/exe/xex output object file format.
+-fs                  Motorola S-record (6502 only)
 -g                   Generate source level debug info. Requires BSD COFF object file format,
                      or ST `.prg` format where it will generate HiSoft Line Number format.
 -i\ *path*           Set include-file directory search path.
