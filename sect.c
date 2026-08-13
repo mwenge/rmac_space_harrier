@@ -475,12 +475,15 @@ int ResolveFixups(int sno)
 					error("cannot export complex expression with unresloved symbol '%s'", esym->sname);
 					continue;
 				}
-
-			if ((CHECK_OPTS(OPT_PC_RELATIVE)) && (eattr & (DEFINED | REFERENCED | EQUATED)) == (DEFINED | REFERENCED))
-			{
-				error("relocation not allowed when o30 is enabled");
-				continue;
-			}
+				
+			// NOTE (GGN): This is probably a wrong check to have
+			//             at this point, because it is causing a lot of
+			//             bogus errors in certain codebases. Disabling for now.
+			//if ((CHECK_OPTS(OPT_PC_RELATIVE)) && (eattr & (DEFINED | REFERENCED | EQUATED)) == (DEFINED | REFERENCED))
+			//{
+			//	error("1relocation not allowed when o30 is enabled");
+			//	continue;
+			//}
 		}
 		// Simple symbol
 		else

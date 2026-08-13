@@ -669,7 +669,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			attr = (sattr[0] | sattr[1]) & FLOAT;
 
 			// Since adding an int to a fp value promotes it to a fp value, we
-			// don't care whether it's first or second; we cast to to a double
+			// don't care whether it's first or second; we cast  to a double
 			// regardless.
 			if (attr == FLOAT)
 			{
