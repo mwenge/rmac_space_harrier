@@ -1205,10 +1205,10 @@ IS_SUPPRESSEDn:
 		AnREG = 2;	// Added this for the case of USP used in movec (see CREGlut in mach.c). Hopefully nothing gets broken!
 		goto AnOK;
 	}
-	else if ((*tok >= REG68_IC40) && (*tok <= REG68_BC40))
+	else if (*tok == REG68_IC || *tok == REG68_BC)
 	{
 		AMn = CACHES;
-		AnREG = *tok++ - REG68_IC40;
+		AnREG = *tok++ - REG68_IC;
 
 		// After a cache keyword only a comma or EOL is allowed
 		if ((*tok != ',') && (*tok != EOL))
@@ -1240,6 +1240,35 @@ IS_SUPPRESSEDn:
 	// d8(PC,Xn[.siz])
 	else
 	{
+		if (*tok == SYMBOL)
+		{
+			// This is an extremely rare case, so at least it should be documented here.
+			//
+			// On the MC68040 the cache registers are named IC (Instruction Cache),
+			// DC (Data Cache), BC (Both Caches). While it is not illegal for rmac
+			// to have a register and a directive with the same name ("dc" in this
+			// case), it does mean that eventually the directive "dc" will be
+			// tokenised as "dc" the register, thus confusing the pipeline.
+			// (Feel free to follow Tokenizeline() and spot where this happens).
+			// So instead, we don't define register "dc" (it is there as "dc40"
+			// for historical reasons) and we let the tokenizer handle it as a symbol.
+			// If that symbol is encountered at the start of the line, then it is
+			// treated as the directive and all is well. Otherwise, we have to catch it
+			// here. It is not the most elegant way to do this, but given the constraints
+			// of the system and the rarity of the situation, it is a good compromise.
+			if (stricmp("dc", string[tok[1]]) == 0)
+			{
+				AMn = CACHES;
+				AnREG = 1;
+
+				// After a cache keyword only a comma or EOL is allowed
+				if ((*tok != ',') && (*tok != EOL))
+					return ERROR;
+				goto AnOK;
+
+			}
+		}
+
 		if (expr(AnEXPR, &AnEXVAL, &AnEXATTR, &AnESYM) != OK)
 			return ERROR;
 

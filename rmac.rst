@@ -4,7 +4,7 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.5.5
+version 2.5.6
 =============
 
 © and notes
@@ -1593,9 +1593,6 @@ In addition, other assemblers will allow reordering of the parameters (for examp
 ([*An*,\ *bd*])). This is not allowed in RMAC.
 
 Also noteworthy is that the Index Register can be an address or data register.
-
-To avoid internal confusion the 68040/68060 registers *DC*, *IC* and *BC* are named
-*DC40*, *IC40* and *BC40* respectively.
 
 ======================================================    =============================================================
 Assembler Syntax                                          Description
