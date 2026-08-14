@@ -29,6 +29,7 @@ int list_flag;					// "-l" listing flag on command line
 int list_pag = 1;				// Enable listing pagination by default
 int verb_flag;					// Be verbose about what's going on
 int m6502;						// 1, assembling 6502 code
+int i6502;						// 1, 6502 mode is initialised
 int glob_flag;					// Assume undefined symbols are global
 int lsym_flag;					// Include local symbols in object file (ALWAYS true)
 int dsym_flag;					// Gen debug syms (Requires obj_format = BSD)
@@ -377,6 +378,7 @@ int Process(int argc, char ** argv)
 	dsp_orgmap[0].start = 0;		// Initialize 56001 org initial address
 	dsp_orgmap[0].memtype = ORG_P;	// Initialize 56001 org start segment
 	m6502 = 0;						// 6502 mode off by default
+	i6502 = 0;						// Defer 6502 initialisation for when it's needed
 	regbase = reg68base;			// Initialise DFA register tables
 	regtab = reg68tab;				// Idem
 	regcheck = reg68check;			// Idem
@@ -392,7 +394,6 @@ int Process(int argc, char ** argv)
 	InitMark();						// Mark tape-recorder
 	InitMacro();					// Macro processor
 	InitListing();					// Listing generator
-	Init6502();						// 6502 assembler
 	
 	// Make our presence known
 	sy = NewSymbol("_RMAC_", LABEL, 0);

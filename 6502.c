@@ -238,6 +238,10 @@ void Init6502()
 //
 int d_6502()
 {
+	if (!i6502)
+	{
+		Init6502();
+	}
 	SaveSection();			// Save curent section
 	SwitchSection(M6502);	// Switch to 6502 section
 	regbase = reg65base;	// Update register DFA tables

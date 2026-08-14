@@ -74,6 +74,9 @@
 	#include <unistd.h>
 	// Release platform - Linux or mac OS-X
 	#define PLATFORM        "Linux/OSX"
+#ifdef _ATARI_ST_
+    #define PLATFORM        "Atari ST"
+#endif
 	#define _OPEN_FLAGS     O_TRUNC|O_CREAT|O_RDWR
 	#define _OPEN_INC       O_RDONLY
 	#define _PERM_MODE      S_IRUSR|S_IWUSR
@@ -315,6 +318,7 @@ extern char * firstfname;
 extern int list_fd;
 extern int list_pag;
 extern int m6502;
+extern int i6502;
 extern int list_flag;
 extern int glob_flag;
 extern int lsym_flag;
