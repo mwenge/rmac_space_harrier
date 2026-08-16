@@ -409,8 +409,8 @@ int GenerateRISCCode(int state)
 		}
 		else
 		{
-			if (eattr & TDB)
-				MarkRelocatable(cursect, sloc + 2, (eattr & TDB), (MLONG | MMOVEI), NULL);
+			if (TDB_ACTIVE(eattr))
+				MarkRelocatable(cursect, sloc + 2, (eattr & TDB_MASK), (MLONG | MMOVEI), NULL);
 		}
 
 		CHECK_COMMA;

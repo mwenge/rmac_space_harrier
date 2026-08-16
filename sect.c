@@ -335,7 +335,10 @@ int AddFixup(uint32_t attr, uint32_t loc, TOKEN * fexpr)
 			if (*fexpr == SYMBOL)
 			{
 				sy = symbolPtr[fexpr[1]];
-				if (sy->sattr & DEFINED && !(sy->sattr & (TDB| M56KPXYL|M6502)))
+				if (sy->sattr & DEFINED && !((char)sy->sattr ==TEXT || (char)sy->sattr == DATA ||
+					(char)sy->sattr == BSS || (char)sy->sattr == M56001P || (char)sy->sattr == M56001X
+					|| (char)sy->sattr == M56001Y || (char)sy->sattr == M56001L
+					|| (char)sy->sattr == M6502))
 				{
 					// Only convert symbols that are defined and are absolute
 					*dstexpr.u32++ = CONST;
@@ -509,7 +512,8 @@ int ResolveFixups(int sno)
 			DEBUG { printf("               name: %s, value: $%" PRIX64 "\n", sy->sname, sy->svalue); }
 		}
 
-		uint16_t tdb = eattr & TDB;
+		uint16_t tdb = TDB_ACTIVE(eattr);
+		uint16_t tdb_value = eattr & TDB_MASK;
 
 		// If the expression/symbol is undefined and no external symbol is
 		// involved, then that's an error.
@@ -531,7 +535,7 @@ int ResolveFixups(int sno)
 		{
 			if (eattr & DEFINED)
 			{
-				if (tdb == sno)
+				if (tdb_value == sno)
 				{
 					eval -= loc;
 
@@ -544,7 +548,7 @@ int ResolveFixups(int sno)
 					// Allow cross-section PCREL fixups in Alcyon mode
 					if (prg_flag || (obj_format == RAW))
 					{
-						switch (tdb)
+						switch (tdb_value)
 						{
 						case TEXT:
 // Shouldn't there be a break here, since otherwise, it will point to the DATA section?
@@ -582,7 +586,7 @@ int ResolveFixups(int sno)
 
 			// Be sure to clear any TDB flags, since we handled it just now
 			tdb = 0;
-			eattr &= ~TDB;
+			eattr &= ~TDB_MASK;
 		}
 
 		// Handle fixup classes
@@ -779,7 +783,7 @@ int ResolveFixups(int sno)
 			else
 			{
 				if (tdb)
-					MarkRelocatable(sno, loc, tdb, MWORD, NULL);
+					MarkRelocatable(sno, loc, tdb_value, MWORD, NULL);
 
 				if (dw & FU_SEXT)
 				{
@@ -824,7 +828,7 @@ int ResolveFixups(int sno)
 			if (!(eattr & DEFINED))
 				MarkRelocatable(sno, loc, 0, flags, esym);
 			else if (tdb)
-				MarkRelocatable(sno, loc, tdb, flags, NULL);
+				MarkRelocatable(sno, loc, tdb_value, flags, NULL);
 
 			SETBE32(locp, 0, eval);
 			break;
@@ -847,7 +851,7 @@ int ResolveFixups(int sno)
 				// If it's in a TEXT or DATA section, be sure to mark for a
 				// fixup later
 				if (tdb)
-					MarkRelocatable(sno, loc, tdb, MQUAD, NULL);
+					MarkRelocatable(sno, loc, tdb_value, MQUAD, NULL);
 
 				uint64_t quad = GETBE64(locp, 0);
 				uint64_t addr = eval;

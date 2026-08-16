@@ -684,9 +684,9 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 				*sval += sval[1];				// Compute value
 			}
 
-			if (!(*sattr & TDB))
+			if (!TDB_ACTIVE(*sattr))
 				*sattr = sattr[1] | attr;
-			else if (sattr[1] & TDB)
+			else if (TDB_ACTIVE(sattr[1]))
 				return error(seg_error);
 
 			break;
@@ -733,21 +733,23 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 					// between the two labels will be calculated correctly.
 					// Note that this doesn't work if the labels are not fixed
 					// up before this stage.
-					if ((sattr[0] & TDB) && (sattr[1] & TDB) && (sattr[0] & TDB) != (sattr[1] & TDB))
+					if (TDB_ACTIVE(sattr[0]) &&
+						TDB_ACTIVE(sattr[1]) &&
+						(sattr[0] & TDB_MASK) != (sattr[1] & TDB_MASK))
 					{
-						if (sattr[0] & DATA)
+						if ((sattr[0] & TDB_MASK) == DATA)
 						{
 							sval[0] += sect[TEXT].sloc;
 						}
-						else if (sattr[0] & BSS)
+						else if ((sattr[0] & TDB_MASK) == BSS)
 						{
 							sval[0] += sect[TEXT].sloc + sect[DATA].sloc;
 						}
-						if (sattr[1] & DATA)
+						if ((sattr[1] & TDB_MASK) == DATA)
 						{
 							sval[1] += sect[TEXT].sloc;
 						}
-						else if (sattr[1] & BSS)
+						else if ((sattr[1] & TDB_MASK) == BSS)
 						{
 							sval[1] += sect[TEXT].sloc + sect[DATA].sloc;
 						}
@@ -758,19 +760,19 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			}
 
 			*sattr |= attr;					// Inherit FLOAT attribute
-			attr = (WORD)(*sattr & TDB);
+			attr = (TDB_ACTIVE(*sattr));
 			// If symbol1 is ABS, take attributes from symbol2
 			if (!attr)
 				*sattr = sattr[1];
 			// Otherwise, they're both TDB and so attributes cancel out
-			else if (sattr[1] & TDB)
-				*sattr &= ~TDB;
+			else if (TDB_ACTIVE(sattr[1]))
+				*sattr &= ~3;
 
 			break;
 
 		// Unary operators only work on ABS items
 		case UNMINUS:
-			if (*sattr & TDB)
+			if (TDB_ACTIVE(*sattr))
 				return error(seg_error);
 
 			if (*sattr & FLOAT)
@@ -788,7 +790,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			break;
 
 		case UNLT: // Unary < (get the low byte of a word)
-			if (*sattr & TDB)
+			if (TDB_ACTIVE(*sattr))
 				return error(seg_error);
 
 			if (*sattr & FLOAT)
@@ -799,7 +801,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			break;
 
 		case UNGT: // Unary > (get the high byte of a word)
-			if (*sattr & TDB)
+			if (TDB_ACTIVE(*sattr))
 				return error(seg_error);
 
 			if (*sattr & FLOAT)
@@ -810,7 +812,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			break;
 
 		case '!':
-			if (*sattr & TDB)
+			if (TDB_ACTIVE(*sattr))
 				return error(seg_error);
 
 			if (*sattr & FLOAT)
@@ -821,7 +823,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			break;
 
 		case '~':
-			if (*sattr & TDB)
+			if (TDB_ACTIVE(*sattr))
 				return error(seg_error);
 
 			if (*sattr & FLOAT)
@@ -837,7 +839,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any
@@ -866,7 +869,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any
@@ -895,7 +899,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any
@@ -924,7 +929,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any
@@ -953,7 +959,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any
@@ -982,7 +989,8 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 			sattr--;
 			sval--;
 
-			if ((*sattr & TDB) != (sattr[1] & TDB))
+			if (TDB_ACTIVE(*sattr)
+				&& (*sattr & TDB_MASK) != (sattr[1] & TDB_MASK))
 				return error(seg_error);
 
 			// Get FLOAT attribute, if any

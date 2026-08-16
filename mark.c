@@ -27,7 +27,7 @@ uint16_t curfrom;		// Current "from" section
 static uint8_t mark_tr[] = {
 	0,		// (N/A)
 	2,		// TEXT relocatable
-	1, 0,	// DATA relocatable
+	1, 		// DATA relocatable
 	3		// BSS relocatable
 };
 
@@ -232,11 +232,11 @@ uint32_t MarkImage(register uint8_t * mp, uint32_t siz, uint32_t tsize, int okfl
 				// In RELMOD mode, marks to words (MWORDs) "cannot happen,"
 				// checks are made when mark() is called, so we don't have to
 				// check again here.
-				w &= TDB;
+				w &= TDB_MASK;
 
 				if (okflag)
 					wp[1] = mark_tr[w];
-				else if (prg_flag && (w & (DATA | BSS)))
+				else if (prg_flag && (w ==DATA || w == BSS))
 				{
 					uint32_t diff = GETBE32(wp, 0);
 #ifdef DO_DEBUG
@@ -412,7 +412,7 @@ printf("  validsegment(2): rflag = $%08X\n", rflag);
 #ifdef DEBUG_IMAGE_MARKING
 printf("  w = $%04X\n", w);
 #endif
-				w &= TDB;				// Set reloc flags to segment
+				w &= TDB_MASK;				// Set reloc flags to segment
 
 				switch (w)
 				{
@@ -426,7 +426,7 @@ printf("  validsegment(3): rflag = $%08X\n", rflag);
 #endif
 				// Fix relocation by adding in start of TEXT segment, since it's
 				// currently relative to the start of the DATA (or BSS) segment
-				if (w & (DATA | BSS))
+				if (w ==DATA || w==BSS)
 				{
 					uint8_t * dp = objImage + BSDHDRSIZE + loc;
 					uint32_t olBitsSave = 0;
@@ -590,7 +590,7 @@ uint32_t MarkABSImage(uint8_t * mp, uint32_t siz, uint32_t tsize, int reqseg)
 			}
 			else
 			{
-				w &= TDB;				// Set reloc flags to segment
+				w &= TDB_MASK;				// Set reloc flags to segment
 
 				switch (w)
 				{
@@ -610,7 +610,7 @@ uint32_t MarkABSImage(uint8_t * mp, uint32_t siz, uint32_t tsize, int reqseg)
 
 				uint32_t diff = (rflag & 0x02 ? GETBE16(dp, 0) : GETBE32(dp, 0));
 
-				if (w & (DATA | BSS))
+				if (w == DATA || w == BSS)
 				{
 					// Special handling for OP (data addr) relocation...
 					if (rflag & 0x04)
@@ -725,11 +725,11 @@ uint32_t CreateELFRelocationRecord(uint8_t * buf, uint8_t * secBuf, uint16_t sec
 				// symbol) :-P
 				if (symbol && !(symFlags & DEFINED) && (symFlags & GLOBAL))
 					r_sym = symbol->senv + extraSyms;
-				else if (w & TEXT)
+				else if ((w & TDB_MASK) == TEXT)
 					r_sym = elfHdrNum[ES_TEXT];	// Mark TEXT segment
-				else if (w & DATA)
+				else if ((w & TDB_MASK) == DATA)
 					r_sym = elfHdrNum[ES_DATA];	// Mark DATA segment
-				else if (w & BSS)
+				else if ((w & TDB_MASK) == BSS)
 					r_sym = elfHdrNum[ES_BSS];	// Mark BSS segment
 
 				// QUAD relocations are not supported by ELF

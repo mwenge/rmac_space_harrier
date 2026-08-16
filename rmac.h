@@ -257,15 +257,22 @@ PTR
 #define ABS          0x0000		// In absolute space
 #define TEXT         0x0001		// Relative to text
 #define DATA         0x0002		// Relative to data
-#define BSS          0x0004		// Relative to BSS
-//OK, this is bad, mmkay? These are treated as indices into an array which means that this was never meant to be defined this way--at least if it was, it was a compromise that has come home to bite us all in the ass.  !!! FIX !!!
-#define M6502        0x0008		// 6502/microprocessor (absolute)
-#define M56001P      0x0010		// DSP 56001 Program RAM
-#define M56001X      0x0020		// DSP 56001 X RAM
-#define M56001Y      0x0040		// DSP 56001 Y RAM
-#define M56001L      0x0080		// DSP 56001 L RAM
-#define TDB          (TEXT|DATA|BSS)	// Mask for TEXT+DATA+BSS
-#define M56KPXYL     (M56001P|M56001X|M56001Y|M56001L)	// Mask for 56K stuff
+#define BSS          0x0003		// Relative to BSS
+#define M6502        0x0004		// 6502/microprocessor (absolute)
+#define M56001P      0x0005		// DSP 56001 Program RAM
+#define M56001X      0x0006		// DSP 56001 X RAM
+#define M56001Y      0x0007		// DSP 56001 Y RAM
+#define M56001L      0x0008		// DSP 56001 L RAM
+#define TDB_MASK     (TEXT|DATA|BSS)	// Mask for TEXT+DATA+BSS
+								// This used to be a neat shortcut for both
+								// determining whether a section attribute
+								// is either one of those three, and mask out
+								// the rest. But in order to enable custom user
+								// sections, the defined values have been
+								// changed but luckily enough we can still
+								// use "3" as a mask.
+#define TDB_ACTIVE(x) ((char)x == TEXT|| (char)x == DATA || (char)x == BSS)
+
 // Used to track which architectures have been used during assembly
 #define ARCH_M68000  0x0001
 #define ARCH_M6502   0x0002

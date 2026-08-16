@@ -344,7 +344,7 @@ AMn_IXN:                 // Handle any indexed (tok -> a comma)
 						// Defined, absolute values from $FFFF8000..$00007FFF
 						// get optimized to absolute short
 						if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
-							&& ((AnBEXATTR & (TDB | DEFINED)) == DEFINED)
+							&& (AnBEXATTR & DEFINED) && (!TDB_ACTIVE(AnBEXATTR))
 							&& (((uint32_t)AnBEXVAL + 0x8000) < 0x10000))
 						{
 							if (CHECK_OPTS(OPT_020_DISP))
@@ -647,7 +647,7 @@ CHECKODn:
 					// Defined, absolute values from $FFFF8000..$00007FFF get
 					// optimized to absolute short
 					if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
-						&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
+						&& (AnEXATTR & DEFINED) && (!TDB_ACTIVE(AnEXATTR))
 						&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 					{
 						if (CHECK_OPTS(OPT_020_DISP))
@@ -893,7 +893,7 @@ IS_SUPPRESSEDn:
 						// Defined, absolute values from $FFFF8000..$00007FFF
 						// get optimized to absolute short
 						if ((CHECK_OPTS(OPT_020_DISP) || optim_warn_flag)
-							&& ((AnEXATTR & (TDB | DEFINED)) == DEFINED)
+							&& (AnEXATTR & DEFINED) && (!TDB_ACTIVE(AnEXATTR))
 							&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 						{
 							if (CHECK_OPTS(OPT_020_DISP))
@@ -1279,7 +1279,7 @@ CHK_FOR_DISPn:
 			tok++;
 			AMn = ABSW;
 
-			if (((AnEXATTR & (TDB | DEFINED)) == DEFINED) && (AnEXVAL < 0x10000))
+			if ((AnBEXATTR & DEFINED) && (!TDB_ACTIVE(AnBEXATTR)) && (AnEXVAL < 0x10000))
 				AnEXVAL = (int32_t)(int16_t)AnEXVAL;  // Sign extend value
 
 			goto AnOK;
@@ -1303,7 +1303,7 @@ CHK_FOR_DISPn:
 			{
 				// Defined, absolute values from $FFFF8000..$00007FFF get
 				// optimized to absolute short
-				if (((AnEXATTR & (TDB | DEFINED)) == DEFINED)
+				if ((AnEXATTR & DEFINED) && (!TDB_ACTIVE(AnEXATTR))
 					&& (((uint32_t)AnEXVAL + 0x8000) < 0x10000))
 				{
 					if (CHECK_OPTS(OPT_ABS_SHORT))

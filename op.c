@@ -134,8 +134,8 @@ static int HandleBitmap(void)
 
 	if (!(eattr & DEFINED))
 		AddFixup(FU_QUAD | FU_OBJDATA, sloc, exprbuf);
-	else if ((eattr & TDB) && !(eattr & (SDECLLIST | GLOBAL)))
-		MarkRelocatable(cursect, sloc, (eattr & TDB), MQUAD, NULL);
+	else if ((eattr & TDB_MASK) && !(eattr & (SDECLLIST | GLOBAL)))
+		MarkRelocatable(cursect, sloc, (eattr & TDB_MASK), MQUAD, NULL);
 
 	uint64_t dataAddr = eval & 0xFFFFF8;
 	uint64_t linkAddr = (orgaddr + 16) & 0x3FFFF8;
@@ -245,8 +245,8 @@ static int HandleScaledBitmap(void)
 
 	if (!(eattr & DEFINED))
 		AddFixup(FU_QUAD | FU_OBJDATA, sloc, exprbuf);
-	else if (eattr & TDB)
-		MarkRelocatable(cursect, sloc, (eattr & TDB), MQUAD, NULL);
+	else if (eattr & TDB_MASK)
+		MarkRelocatable(cursect, sloc, (eattr & TDB_MASK), MQUAD, NULL);
 
 	uint64_t dataAddr = eval & 0xFFFFF8;
 	uint64_t linkAddr = (orgaddr + 32) & 0x3FFFF8;

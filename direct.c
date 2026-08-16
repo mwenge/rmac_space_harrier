@@ -177,11 +177,11 @@ int (*dirtab[])() = {
 //
 void SetLargestAlignment(int size)
 {
-	if ((scattr & TEXT) && (largestAlign[0] < size))
+	if (((char)scattr == TEXT) && (largestAlign[0] < size))
 		largestAlign[0] = size;
-	else if ((scattr & DATA) && (largestAlign[1] < size))
+	else if (((char)scattr == DATA) && (largestAlign[1] < size))
 		largestAlign[1] = size;
-	else if ((scattr & BSS) && (largestAlign[2] < size))
+	else if (((char)scattr == BSS) && (largestAlign[2] < size))
 		largestAlign[2] = size;
 }
 
@@ -994,7 +994,7 @@ int abs_expr(uint64_t * a_eval)
 	if (!(eattr & DEFINED))
 		return error(undef_error);
 
-	if (eattr & TDB)
+	if (TDB_ACTIVE(eattr))
 		return error(rel_error);
 
 	return OK;
@@ -1253,7 +1253,7 @@ int d_ds(WORD siz)
 	uint64_t eval;
 	WORD eattr;
 
-	if ((cursect & (M6502 | M56KPXYL)) == 0)
+	if (cursect != M6502 && cursect != M56001P && cursect != M56001X && cursect != M56001Y && cursect != M56001L)
 	{
 		if ((siz != SIZB) && (sloc & 1))	// Automatic .even
 			auto_even();
@@ -1288,7 +1288,7 @@ int d_ds(WORD siz)
 
 		just_bss = 1;					// No data deposited (8-bit CPU mode)
 	}
-	else if (cursect & M56KPXYL)
+	else if (cursect==M56001P || cursect == M56001X || cursect == M56001Y || cursect == M56001L)
 	{
 		// Change segment instead of marking blanks.
 		// Only mark segments we actually wrote something
@@ -1435,7 +1435,7 @@ int d_dc(WORD siz)
 		if (expr(exprbuf, &eval, &eattr, &esym) != OK)
 			return 0;
 
-		uint16_t tdb = eattr & TDB;
+		uint16_t tdb = eattr & TDB_MASK;
 		uint16_t defined = eattr & DEFINED;
 
 // N.B.: This is awful.  This needs better handling, rather than just bodging something in that, while works, is basically an ugly wart on the assembler.  !!! FIX !!!
@@ -1711,7 +1711,7 @@ int d_dcb(WORD siz)
 	uint64_t evalc, eval;
 	WORD eattr;
 
-	DEBUG { printf("dcb: section is %s%s%s (scattr=$%X)\n", (cursect & TEXT ? "TEXT" : ""), (cursect & DATA ? " DATA" : ""), (cursect & BSS ? "BSS" : ""), scattr); }
+	DEBUG { printf("dcb: section is %s%s%s (scattr=$%X)\n", ((cursect == TEXT) ? "TEXT" : ""), ((cursect == DATA) ? " DATA" : ""), ((cursect == BSS) ? "BSS" : ""), scattr); }
 
 	if ((scattr & SBSS) != 0)
 		return error("illegal initialization of section");
@@ -1810,7 +1810,7 @@ int d_init(WORD def_siz)
 //
 int dep_block(uint32_t count, WORD siz, uint32_t eval, WORD eattr, TOKEN * exprbuf)
 {
-	WORD tdb = eattr & TDB;
+	WORD tdb = TDB_ACTIVE(eattr);
 	WORD defined = eattr & DEFINED;
 
 	while (count--)
@@ -1848,7 +1848,7 @@ int dep_block(uint32_t count, WORD siz, uint32_t eval, WORD eattr, TOKEN * exprb
 			else
 			{
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MWORD, NULL);
+					MarkRelocatable(cursect, sloc, eattr & TDB_MASK, MWORD, NULL);
 
 				if (eval + 0x10000 >= 0x20000)
 					return error(range_error);
@@ -1874,7 +1874,7 @@ int dep_block(uint32_t count, WORD siz, uint32_t eval, WORD eattr, TOKEN * exprb
 			else
 			{
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MLONG, NULL);
+					MarkRelocatable(cursect, sloc, eattr & TDB_MASK, MLONG, NULL);
 
 				D_long(eval);
 			}

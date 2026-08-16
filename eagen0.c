@@ -11,10 +11,10 @@ int eaNgen(WORD siz)
 {
 	uint32_t v = (uint32_t)aNexval;
 	WORD w = (WORD)(aNexattr & DEFINED);
-	WORD tdb = (WORD)(aNexattr & TDB);
+	WORD tdb = TDB_ACTIVE(aNexattr);
 	uint32_t vbd = (uint32_t)aNbdexval;
 	WORD wbd = (WORD)(aNbdexattr & DEFINED);
-	WORD tdbbd = (WORD)(aNbdexattr & TDB);
+	WORD tdbbd = TDB_ACTIVE(aNbdexattr);
 	uint8_t extDbl[12];
 
 	switch (amN)
@@ -38,7 +38,7 @@ int eaNgen(WORD siz)
 		{
 			// Just deposit it
 			if (tdb)
-				MarkRelocatable(cursect, sloc, tdb, MWORD, NULL);
+				MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MWORD, NULL);
 
 			if ((v == 0) && !movep)
 			{
@@ -93,9 +93,9 @@ int eaNgen(WORD siz)
 		if (w)
 		{
 			// Just deposit it
-			if ((aNexattr & TDB) == cursect)
+			if ((aNexattr & TDB_MASK) == cursect)
 				v -= (uint32_t)sloc;
-			else if (!prg_flag && (aNexattr & TDB) != ABS)
+			else if (!prg_flag && (aNexattr & TDB_MASK) != ABS)
 				error(rel_error);
 
 			if (v + 0x8000 >= 0x10000)
@@ -145,9 +145,9 @@ int eaNgen(WORD siz)
 		if (aNexattr & DEFINED)
 		{
 			// Deposit a byte...
-			if ((aNexattr & TDB) == cursect)
+			if ((aNexattr & TDB_MASK) == cursect)
 				v -= (uint32_t)sloc;
-			else if ((aNexattr & TDB) != ABS)
+			else if ((aNexattr & TDB_MASK) != ABS)
 				error(rel_error);
 
 			if (v + 0x80 >= 0x100)
@@ -195,7 +195,7 @@ int eaNgen(WORD siz)
 					return error(range_error);
 
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MWORD, NULL);
+					MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MWORD, NULL);
 
 				D_word(v);
 			}
@@ -211,7 +211,7 @@ int eaNgen(WORD siz)
 			if (w)
 			{
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MLONG, NULL);
+					MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MLONG, NULL);
 
 				D_long(v);
 			}
@@ -313,7 +313,7 @@ int eaNgen(WORD siz)
 		if (w) // Defined
 		{
 			if (tdb)
-				MarkRelocatable(cursect, sloc, tdb, MWORD, NULL);
+				MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MWORD, NULL);
 
 			if (v + 0x8000 >= 0x10000)
 				return error(range_error);
@@ -338,7 +338,7 @@ int eaNgen(WORD siz)
 			}
 
 			if (tdb)
-				MarkRelocatable(cursect, sloc, tdb, MLONG, NULL);
+				MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MLONG, NULL);
 
 			D_long(v);
 		}
@@ -378,7 +378,7 @@ int eaNgen(WORD siz)
 			{
 				// Just deposit it
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdbbd, MWORD, NULL);
+					MarkRelocatable(cursect, sloc, aNbdexattr, MWORD, NULL);
 
 				if (vbd + 0x8000 >= 0x10000)
 					return error(range_error);
@@ -399,7 +399,7 @@ int eaNgen(WORD siz)
 			{
 				// Just deposit it
 				if (tdbbd)
-					MarkRelocatable(cursect, sloc, tdbbd, MLONG, NULL);
+					MarkRelocatable(cursect, sloc, aNbdexattr, MLONG, NULL);
 
 				D_long(vbd);
 			}
@@ -425,7 +425,7 @@ int eaNgen(WORD siz)
 			{
 				// Just deposit it
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MWORD, NULL);
+					MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MWORD, NULL);
 
 				if (v + 0x8000 >= 0x10000)
 					return error(range_error);
@@ -446,7 +446,7 @@ int eaNgen(WORD siz)
 			{
 				// Just deposit it
 				if (tdb)
-					MarkRelocatable(cursect, sloc, tdb, MLONG, NULL);
+					MarkRelocatable(cursect, sloc, aNexattr & TDB_MASK, MLONG, NULL);
 
 				D_long(v);
 			}

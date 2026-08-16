@@ -660,7 +660,7 @@ int m_dbra(WORD inst, WORD siz)
 
 	if (a1exattr & DEFINED)
 	{
-		if ((a1exattr & TDB) != cursect)
+		if ((a1exattr & TDB_MASK) != cursect)
 			return error(rel_error);
 
 		uint32_t v = (uint32_t)a1exval - sloc;
@@ -773,7 +773,7 @@ int m_move(WORD inst, WORD size)
 	//       because it checks for a SIZL (i.e., a 32-bit value).
 	if ((CHECK_OPTS(OPT_MOVEL_MOVEQ) || optim_warn_flag)
 		&& (siz == SIZL) && (am0 == IMMED) && (am1 == DREG)
-		&& ((a0exattr & (TDB | DEFINED)) == DEFINED)
+		&& ((a0exattr & DEFINED) && !TDB_ACTIVE(a0exattr))
 		&& ((uint32_t)a0exval + 0x80 < 0x100))
 	{
 		if (CHECK_OPTS(OPT_MOVEL_MOVEQ))
@@ -929,7 +929,7 @@ int m_br(WORD inst, WORD siz)
 {
 	if (a0exattr & DEFINED)
 	{
-		if ((a0exattr & TDB) != cursect)
+		if ((a0exattr & TDB_MASK) != cursect)
 //{
 //printf("m_br(): a0exattr = %X, cursect = %X, a0exval = %X, sloc = %X\n", a0exattr, cursect, a0exval, sloc);
 			return error(rel_error);
@@ -1062,7 +1062,7 @@ int m_trap(WORD inst, WORD siz)
 
 	if (a0exattr & DEFINED)
 	{
-		if (a0exattr & TDB)
+		if (a0exattr & TDB_MASK)
 			return error(abs_error);
 
 		if (a0exval >= 16)
@@ -1233,7 +1233,7 @@ int m_br30(WORD inst, WORD siz)
 	CHECK00;
 	if (a0exattr & DEFINED)
 	{
-		if ((a0exattr & TDB) != cursect)
+		if ((a0exattr & TDB_MASK) != cursect)
 			return error(rel_error);
 
 		uint32_t v = (uint32_t)a0exval - (sloc + 2);
@@ -1333,7 +1333,7 @@ int m_bkpt(WORD inst, WORD siz)
 
 	if (a0exattr & DEFINED)
 	{
-		if (a0exattr & TDB)
+		if (a0exattr & TDB_MASK)
 			return error(abs_error);
 
 		if (a0exval >= 8)
@@ -1361,7 +1361,7 @@ int m_callm(WORD inst, WORD siz)
 
 	if (a0exattr & DEFINED)
 	{
-		if (a0exattr & TDB)
+		if (a0exattr & TDB_MASK)
 			return error(abs_error);
 
 		if (a0exval > 255)
@@ -1648,7 +1648,7 @@ int m_fpbr(WORD inst, WORD siz)
 
 	if (a0exattr & DEFINED)
 	{
-		if ((a0exattr & TDB) != cursect)
+		if ((a0exattr & TDB_MASK) != cursect)
 			return error(rel_error);
 
 		uint32_t v = (uint32_t)a0exval - (sloc + 2);
@@ -1750,7 +1750,7 @@ int m_cpdbr(WORD inst, WORD siz)
 
 	if (a1exattr & DEFINED)
 	{
-		if ((a1exattr & TDB) != cursect)
+		if ((a1exattr & TDB_MASK) != cursect)
 			return error(rel_error);
 
 		v = (uint32_t)a1exval - sloc;
@@ -2024,7 +2024,7 @@ int m_rtd(WORD inst, WORD siz)
 
 	if (a0exattr & DEFINED)
 	{
-		if (a0exattr & TDB)
+		if (a0exattr & TDB_MASK)
 			return error(abs_error);
 
 		if ((a0exval + 0x8000) <= 0x7FFF)
@@ -2990,7 +2990,7 @@ int m_fdbcc(WORD inst, WORD siz)
 
 	if (a1exattr & DEFINED)
 	{
-		if ((a1exattr & TDB) != cursect)
+		if ((a1exattr & TDB_MASK) != cursect)
 			return error(rel_error);
 
 		uint32_t v = (uint32_t)a1exval - sloc;

@@ -30,10 +30,13 @@ uint32_t firstglobal; // Index of the first global symbol in an ELF object.
 // a = absolute
 // t = text
 // d = data
-// ! = "impossible!"
 // b = BSS
+// m = 6502
+// p = 56001P
+// x = 56001X
+// y = 56001Y
 static uint8_t tdb_text[8] = {
-   'a', 't', 'd', '!', 'b', SPACE, SPACE, SPACE
+   'a', 't', 'd', 'b', 'm', 'p', 'x', 'y'
 };
 
 // Internal function prototypes
@@ -542,7 +545,7 @@ int symtable(void)
 				else if (w & GLOBAL)
 					c = 'g';
 
-				c1 = tdb_text[w & TDB];
+				c1 = tdb_text[w & TDB_MASK];
 
 				if (c == 'x')
 					strcpy(ln2, "external");

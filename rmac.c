@@ -746,7 +746,7 @@ int Process(int argc, char ** argv)
 	SaveSection();
 	int temp_section = cursect;
 
-	for(i=TEXT; i<=BSS; i<<=1)
+	for(i=TEXT; i<=BSS; i++)
 	{
 		SwitchSection(i);
 

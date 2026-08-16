@@ -35,7 +35,7 @@ uint8_t hisoft_header[] = {
 static uint16_t tdb_tab[] = {
 	0,				// absolute
 	AL_TEXT,		// TEXT segment based
-	AL_DATA, 0,		// DATA segment based
+	AL_DATA,		// DATA segment based
 	AL_BSS			// BSS segment based
 };
 
@@ -93,7 +93,7 @@ uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 		*buf++ = '\0';
 
 	register uint16_t w1 = sym->sattr;
-	register uint16_t w = AL_DEFINED | tdb_tab[w1 & TDB];
+	register uint16_t w = AL_DEFINED | tdb_tab[w1 & TDB_MASK];
 
 	if (prg_flag == 3)
 	{
@@ -148,13 +148,12 @@ uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 	register uint32_t z = (uint32_t)sym->svalue;
 
 	if (prg_flag)			// Relocate value in .PRG segment
-	{
-		w1 &= DATA | BSS;
-
-		if (w1)
+	{		
+		w1 &= TDB_MASK;
+		if (w1 == DATA || w1 == BSS)
 			z += sect[TEXT].sloc;
 
-		if (w1 & BSS)
+		if (w1 == BSS)
 			z += sect[DATA].sloc;
 	}
 
@@ -245,7 +244,7 @@ uint8_t * AddBSDSymEntry(uint8_t * buf, SYM * sym, int globflag)
 		// take precedence. Otherwise the linker will not even bother trying to
 		// relocate the address during link time.
 
-		switch (w1 & TDB)
+		switch (w1 & TDB_MASK)
 		{
 		case TEXT: z = 0x04000000; break;	// Set TEXT segment flag
 		case DATA: z = 0x06000000; break;	// Set DATA segment flag
@@ -259,10 +258,10 @@ uint8_t * AddBSDSymEntry(uint8_t * buf, SYM * sym, int globflag)
 	D_long(z);							// Deposit symbol attribute
 	z = sym->svalue;					// Obtain symbol value
 
-	if (w1 & (DATA | BSS))
+	if ((w1 & TDB_MASK) == DATA || (w1 & TDB_MASK) == BSS)
 		z += sect[TEXT].sloc;			// If DATA or BSS add TEXT segment size
 
-	if (w1 & BSS)
+	if ((w1 & TDB_MASK) == BSS)
 		z += sect[DATA].sloc;			// If BSS add DATA segment size
 
 	D_long(z);							// Deposit symbol value
@@ -304,11 +303,11 @@ uint8_t * AddELFSymEntry(uint8_t * buf, SYM * sym, int globflag)
 
 	uint16_t st_shndx = SHN_ABS;	// Assume absolute (equated) number
 
-	if (w1 & TEXT)
+	if ((w1 & TDB_MASK) == TEXT)
 		st_shndx = elfHdrNum[ES_TEXT];
-	else if (w1 & DATA)
+	else if ((w1 & TDB_MASK) == DATA)
 		st_shndx = elfHdrNum[ES_DATA];
-	else if (w1 & BSS)
+	else if ((w1 & TDB_MASK) == BSS)
 		st_shndx = elfHdrNum[ES_BSS];
 	else if (globflag && !(w1 & DEFINED) && (w1 & REFERENCED))
 	{
