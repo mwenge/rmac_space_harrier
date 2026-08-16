@@ -20,6 +20,8 @@
 #define DEF_KW						// Declare keyword values
 #include "kwtab.h"					// Incl generated keyword tables & defs
 
+extern int fixups_active;
+
 // N.B.: The size of tokenClass should be identical to the largest value of
 //       a token; we're assuming 256 but not 100% sure!
 static char tokenClass[256];		// Generated table of token classes
@@ -582,7 +584,6 @@ be converted from a linked list into an array).
 	return evexpr(otk, a_value, a_attr, a_esym);
 }
 
-extern int fixups_active;
 //
 // Evaluate expression.
 // If the expression involves only ONE external symbol, the expression is
@@ -596,7 +597,6 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 	uint64_t * sval = evstk;				// (Empty) initial stack
 	WORD * sattr = evattr;
 	SYM * esym = NULL;						// No external symbol involved
-	WORD sym_seg = 0;
 	PTR tk;
 	tk.u32 = _tk;
 
@@ -630,7 +630,6 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 				*++sval = 0;				// 0 for undefined symbols
 
 			*++sattr = (WORD)(sy->sattr & ~GLOBAL);	// Push attribs
-			sym_seg = (WORD)(sy->sattr & TDB);
 			break;
 
 		case CONST:
@@ -732,7 +731,7 @@ int evexpr(TOKEN * _tk, uint64_t * a_value, WORD * a_attr, SYM ** a_esym)
 					// simply add the start of a DATA or BSS label to it
 					// before doing the subtraction, so then the distance
 					// between the two labels will be calculated correctly.
-					// Note that this doesn't work if the labels are fixed
+					// Note that this doesn't work if the labels are not fixed
 					// up before this stage.
 					if ((sattr[0] & TDB) && (sattr[1] & TDB) && (sattr[0] & TDB) != (sattr[1] & TDB))
 					{

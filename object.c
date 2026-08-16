@@ -132,7 +132,7 @@ uint8_t * AddSymEntry(register uint8_t * buf, SYM * sym, int globflag)
 	if (w1 & COMMON)
 	{
 		w |= AL_EXTERN | AL_GLOBAL;	// Common symbol
-		w &= ~AL_BSS;		// They're not BSS in Alcyon object files
+		w &= ~AL_BSS;		// There're no BSS in Alcyon object files
 	}
 
 	if (w1 & DEFINED)

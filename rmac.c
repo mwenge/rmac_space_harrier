@@ -172,7 +172,7 @@ void DisplayHelp(void)
 		"                    x: com/exe/xex (Atari 800)\n"
 		"                    r: absolute address\n"
 		"  -g                Output source level debug information (BSD object.\n"
-		"                       In ST .prg mode, output HiSoft format)"
+		"                       In ST .prg mode, output HiSoft format)\n"
 		"  -i[path]          Directory to search for include files\n"
 		"  -l[filename]      Create an output listing file\n"
 		"  -l*[filename]     Create an output listing file without pagination\n"

@@ -128,7 +128,7 @@ IFILE {
 };
 
 // Consts for maximums in TOKENSTREAM
-#define TS_MAXTOKENS	64	// 32 ought to be enough for anybody (including XiA!)
+#define TS_MAXTOKENS	64	// 64 ought to be enough for anybody (including XiA!)
 #define TS_MAXSTRINGS	32	// same for attached strings
 #define TS_MAXARGS		20	// Assume no more than 20 arguments in an invocation
 
