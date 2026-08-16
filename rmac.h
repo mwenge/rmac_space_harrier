@@ -266,6 +266,13 @@ PTR
 #define M56001L      0x0080		// DSP 56001 L RAM
 #define TDB          (TEXT|DATA|BSS)	// Mask for TEXT+DATA+BSS
 #define M56KPXYL     (M56001P|M56001X|M56001Y|M56001L)	// Mask for 56K stuff
+// Used to track which architectures have been used during assembly
+#define ARCH_M68000  0x0001
+#define ARCH_M6502   0x0002
+#define ARCH_M56001  0x0004
+#define ARCH_JGPU    0x0008		// Jaguar GPU
+#define ARCH_JDSP    0x0010		// Jaguar DSP
+#define ARCH_JOP     0x0020		// Jaguar Obect Processor
 
 // Sizes
 #define SIZB         0x0001		// .b

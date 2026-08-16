@@ -4,7 +4,7 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.5.6
+version 2.5.9
 =============
 
 © and notes

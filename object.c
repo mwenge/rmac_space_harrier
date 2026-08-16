@@ -938,10 +938,10 @@ for(int j=0; j<i; j++)
 	}
 	else if (obj_format == RAW)
 	{
-		if (!org68k_active && used_architectures & (~(M6502 | M56001P | M56001X | M56001Y | M56001L)))
+		if (!org68k_active && used_architectures & (~(ARCH_M6502 | ARCH_M56001)))
 			return error("cannot output absolute binary without a starting address (.org or command line)");
 
-		if (used_architectures & M6502)
+		if (used_architectures & ARCH_M6502)
 		{
 			// Okay, this is not the best. But it'll have to do until we revamp things a bit with sections.
 			// Basically we assume that if raw output is requested and 6502 mode was switched on, nobody
@@ -985,10 +985,10 @@ for(int j=0; j<i; j++)
 	}
 	else if (obj_format == SRECORD)
 	{
-		if (!org68k_active && used_architectures & (~(M6502 | M56001P | M56001X | M56001Y | M56001L)))
+		if (!org68k_active && used_architectures & (~(ARCH_M6502 | ARCH_M56001)))
 			return error("cannot output absolute binary without a starting address (.org or command line)");
 
-		if (!(used_architectures & M6502))
+		if (!(used_architectures & ARCH_M6502))
 		{
 			return error("S-record format only availble for 6502 target (for now)");
 		}

@@ -248,7 +248,7 @@ int d_6502()
 	regtab = reg65tab;
 	regcheck = reg65check;
 	regaccept = reg65accept;
-	used_architectures |= M6502;
+	used_architectures |= ARCH_M6502;
 
 	return 0;
 }
