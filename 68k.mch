@@ -221,9 +221,9 @@ cpscs   BN   C_MOVES         M_AM_NONE       %111100100101110    m_fscc
 cpscc   BN   C_MOVES         M_AM_NONE       %111100100101111    m_fscc
 
 
-cpushl N     M_CACHE40       M_AIND          %11110100cc001rrr   m_cinv
-cpushp N     M_CACHE40       M_AIND          %11110100cc010rrr   m_cinv
-cpusha N     M_CACHE40       M_AM_NONE       %11110100cc011rrr   m_cinv
+cpushl N     M_CACHE40       M_AIND          %11110100cc101rrr   m_cinv
+cpushp N     M_CACHE40       M_AIND          %11110100cc110rrr   m_cinv
+cpusha N     M_CACHE40       M_AM_NONE       %11110100cc111rrr   m_cinv
 
 dbcc  NW     M_DREG          C_LABEL         %0101010011001rrr   m_dbra
 dbcs  NW     M_DREG          C_LABEL         %0101010111001rrr   m_dbra

@@ -1205,14 +1205,14 @@ IS_SUPPRESSEDn:
 		AnREG = 2;	// Added this for the case of USP used in movec (see CREGlut in mach.c). Hopefully nothing gets broken!
 		goto AnOK;
 	}
-	else if (*tok == REG68_IC || *tok == REG68_BC)
+	else if (*tok >= REG68_IC && *tok <= REG68_BC)
 	{
 		AMn = CACHES;
 		AnREG = *tok++ - REG68_IC;
 
 		// After a cache keyword only a comma or EOL is allowed
 		if ((*tok != ',') && (*tok != EOL))
-			return ERROR;
+			return error("invalid syntax");
 		goto AnOK;
 	}
 	else if ((*tok >= REG68_SFC) && (*tok <= REG68_CRP))
@@ -1258,12 +1258,13 @@ IS_SUPPRESSEDn:
 			// of the system and the rarity of the situation, it is a good compromise.
 			if (stricmp("dc", string[tok[1]]) == 0)
 			{
+				tok += 2;
 				AMn = CACHES;
 				AnREG = 1;
 
 				// After a cache keyword only a comma or EOL is allowed
 				if ((*tok != ',') && (*tok != EOL))
-					return ERROR;
+					return error("invalid syntax");
 				goto AnOK;
 
 			}
