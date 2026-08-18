@@ -997,9 +997,14 @@ IS_SUPPRESSEDn:
 					look_ahead++;
 					continue;
 				}
-				if (*look_ahead == ACONST || *look_ahead == FCONST || *look_ahead == CONST || *look_ahead == SYMBOL)
+				if (*look_ahead == ACONST || *look_ahead == FCONST || *look_ahead == CONST)
 				{
-					look_ahead += 3;	// Skip all the data associated with constants or symbols
+					look_ahead += 3;	// Skip all the data associated with constants
+					continue;
+				}
+				if (*look_ahead == SYMBOL)
+				{
+					look_ahead += 2;	// Skip all the data associated with symbols
 					continue;
 				}
 
