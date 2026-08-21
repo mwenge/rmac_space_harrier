@@ -176,7 +176,6 @@ int DefineMacro(void)
 		symlist(defmac2);
 		ErrorIfNotAtEOL();
 	}
-	curmac->svalue = argno;
 
 	// Suck in the macro definition; we're looking for an ENDM symbol on a line
 	// by itself to terminate the definition.
@@ -484,15 +483,6 @@ int InvokeMacro(SYM * mac, WORD siz)
 		// Make sure to stuff the final EOL (otherwise, it will be skipped)
 		*p++ = EOL;
 		nargs++;
-	}
-
-	if (nargs != mac->svalue)
-	{
-		imacro->im_macro = mac;
-		error("Too few argments in MACRO invocation");
-		ExitMacro();
-
-		return ERROR;
 	}
 
 	// Setup IMACRO:

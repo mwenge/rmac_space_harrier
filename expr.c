@@ -564,6 +564,10 @@ be converted from a linked list into an array).
 		{
 			*evalTokenBuffer.u32++ = *tok++;
 		}
+        else if (*tok==EOL)
+        {
+            return error("reached end of line");
+        }
 		else
 		{
 			// Unknown type here... Alert the user!,
