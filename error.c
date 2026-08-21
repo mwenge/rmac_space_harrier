@@ -10,18 +10,6 @@
 #include <stdarg.h>
 #include "token.h"
 #include "listing.h"
-char * interror_msg[] = {
-	"Unknown internal error",					// Error not referenced, should not be displayed
-	"Unknown internal error",					// Error not referenced, should not be displayed
-	"Bad MULTX entry in chrtab",				// Error #2
-	"Unknown internal error",					// Error not referenced, should not be displayed
-	"Bad fixup type",							// Error #4
-	"Bad operator in expression stream",		// Error #5
-	"Can't find generated code in section",		// Error #6
-	"Fixup (loc) out of range",					// Error #7
-	"Absolute top filename found",				// Error #8
-	"The RISC expression evaluator blew up, sorry" // Error #9
-};
 
 // Exported variables
 int errcnt;						// Error count
@@ -169,6 +157,9 @@ int error(const char * text, ...)
 //
 int warn(const char * text, ...)
 {
+	if (quietwarn)
+		return OK;
+
 	char buf[EBUFSIZ];
 	char buf1[EBUFSIZ];
 
@@ -217,7 +208,7 @@ int interror(int n)
 	char buf[EBUFSIZ];
 
 	err_setup();
-	sprintf(buf, "%s %d: Internal error #%d: %s\n", curfname, curlineno, n, interror_msg[n]);
+	sprintf(buf, "%s %d: Internal error #%d\n", curfname, curlineno, n);
 
 	if (listing > 0)
 		ship_ln(buf);

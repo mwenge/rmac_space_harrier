@@ -188,7 +188,7 @@ Switch               Description
 -p                   Produce an executable (**.prg**) output file.
 -ps                  Produce an executable (**.prg**) output file with symbols.
 -px                  Produce an executable (**.prg**) output file with extended symbols.
--q                   Make RMAC resident in memory (Atari ST only).
+-q                   Suppress all warning messages.
 -r *size*            automatically pad the size of each
                      segment in the output file until the size is an integral multiple of the
                      specified boundary. Size is a letter that specifies the desired boundary.

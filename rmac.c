@@ -24,7 +24,6 @@
 #include "token.h"
 #include "version.h"
 
-int perm_verb_flag;				// Permanently verbose, interactive mode
 int list_flag;					// "-l" listing flag on command line
 int list_pag = 1;				// Enable listing pagination by default
 int verb_flag;					// Be verbose about what's going on
@@ -63,6 +62,7 @@ int org68k_active = 0;			// .org switch for 68k (only with RAW output format)
 uint32_t org68k_address;		// .org for 68k
 int correctMathRules;			// 1, use C operator precedence in expressions
 uint32_t used_architectures;	// Bitmask that records exactly which architectures were used during assembly
+int quietwarn;					// 1, warnings are not printed
 
 //
 // Convert a string to uppercase
@@ -168,9 +168,9 @@ void DisplayHelp(void)
 		"                    e: ELF\n"
 		"                    p: P56 (use this for DSP56001 only)\n"
 		"                    l: LOD (use this for DSP56001 only)\n"
+		"                    r: absolute address\n"
 		"                    s: Motorola S-record (6502 only)\n"
 		"                    x: com/exe/xex (Atari 800)\n"
-		"                    r: absolute address\n"
 		"  -g                Output source level debug information (BSD object.\n"
 		"                       In ST .prg mode, output HiSoft format)\n"
 		"  -i[path]          Directory to search for include files\n"
@@ -201,6 +201,7 @@ void DisplayHelp(void)
 		"  -p                Create an ST .prg (without symbols). Forces -fa\n"
 		"  -ps               Create an ST .prg (with symbols). Forces -fa\n"
 		"  -px               Create an ST .prg (with exsymbols). Forces -fa\n"
+        "  -q                Suppress all warning messages\n"
 		"  -r[size]          Pad segments to boundary size specified\n"
 		"                    w: word (2 bytes, default alignment)\n"
 		"                    l: long (4 bytes)\n"
@@ -356,7 +357,6 @@ int Process(int argc, char ** argv)
 	errcnt = 0;						// Initialize error count
 	listing = 0;					// Initialize listing level
 	list_flag = 0;					// Initialize listing flag
-	verb_flag = perm_verb_flag;		// Initialize verbose flag
 	glob_flag = 0;					// Initialize .globl flag
 	optim_warn_flag = 0;			// Initialize short branch flag
 	debug = 0;						// Initialize debug flag
@@ -385,6 +385,8 @@ int Process(int argc, char ** argv)
 	regaccept = reg68accept;		// Idem
 	correctMathRules = 0;			// respect operator precedence
 	used_architectures = 0;			// Initialise used architectures bitfield
+	quietwarn = 0;					// Initialise quiet warnings flag
+
 	// Initialize modules
 	InitSymbolTable();				// Symbol table
 	InitTokenizer();				// Tokenizer
@@ -638,6 +640,10 @@ int Process(int argc, char ** argv)
 				// to ask for .prg output without it!
 				obj_format = ALCYON;
 				break;
+            case 'q':
+            case 'Q':
+				quietwarn = 1;
+				break;
 			case 'r':				// Pad seg to requested boundary size
 			case 'R':
 				switch(argv[argno][2])
@@ -860,7 +866,6 @@ int GetEndianess(void)
 //
 int main(int argc, char ** argv)
 {
-	perm_verb_flag = 0;				// Clobber "permanent" verbose flag
 	legacy_flag = 1;				// Default is legacy mode on (:-P)
 	optim_flags[OPT_56K_SHORT] = 1; // This ensures compatibilty with Motorola's 56k assembler
 

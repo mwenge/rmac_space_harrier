@@ -18,6 +18,9 @@ extern int errcnt;
 extern char * err_fname;
 extern int macro_error_line_number;
 
+// Imported variables
+extern int quietwarn;
+
 // Exported functions
 int error(const char *, ...);
 int warn(const char *, ...);
