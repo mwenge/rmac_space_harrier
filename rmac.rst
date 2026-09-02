@@ -983,7 +983,7 @@ symbol **debug** external, instead of including another source file).
 Assembler directives may be any mix of upper- or lowercase. The leading periods
 are optional, though they are shown here and their use is encouraged. Directives
 may be preceeded by a label; the label is defined before the directive is executed.
-Some directives accept size suffixes (**.b**, **.s**, **.w**, **.1**, **.d**, **.x**, **.p**, or  **.q**);
+Some directives accept size suffixes (**.b**, **.s**, **.w**, **.l**, **.d**, **.x**, **.p**, or  **.q**);
 the default is word (**.w**) if no size is specified. The **.s** suffix is identical to **.b**,
 with the exception of being used in a **dc** statement. In that case the **.s**
 refers to single precision floating point numbers.
@@ -1973,7 +1973,7 @@ in .68xxx mode.
 ''''''''''''''''''''''''
 
 They are **bitmap**, **scbitmap**, **gpuobj**, **branch**, **stop**, **nop**, and **jump**. **nop** and **jump**
-are psuedo-ops, they are there as a convenience to the coder.
+are pseudo-ops, they are there as a convenience to the coder.
 
 
 `What are the proper forms for these opcodes?`_
