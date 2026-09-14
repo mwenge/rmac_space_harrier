@@ -1,5 +1,5 @@
 //
-// RMAC - Reboot's Macro Assembler for all Atari computers
+// RMAC - Renamed Macro Assembler for all Atari computers
 // 68KGEN.C - Tool to Generate 68000 Opcode Table
 // Copyright (C) 199x Landon Dyer, 2011-2020 the rmac authors
 // RMAC derived from MADMAC v1.07 Written by Landon Dyer, 1986

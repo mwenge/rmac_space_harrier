@@ -302,6 +302,16 @@ void listeol(void)
 	{
 		ch = sect[lcursect].sfcode;
 
+		// Extreme kludge/workaround for when listing is enabled for 56001
+		// mode and the first instruction is deposited. ch->chloc is 0
+		// in those cases so the check below fails, producing an interror(6).
+		// There's some not-that-great stuff in chcheck(), so perhaps the
+		// whole system should be given a run over at some point...
+		if (dsp56001 && ch->chloc == 0)
+		{
+			ch->chloc = sect[lcursect].sloc-1;
+		}
+
 		if (lcursect != M6502)
         {
 		for(; ch!=NULL; ch=ch->chnext)
