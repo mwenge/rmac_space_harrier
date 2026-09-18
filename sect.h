@@ -42,8 +42,8 @@
 // orgaddr += 1 means that the addresses in the device reflect this. [A: Yes.]
 #define D_dsp(w)	{chcheck(3);*chptr++=(uint8_t)(w>>16); \
 	*chptr++=(uint8_t)(w>>8); *chptr++=(uint8_t)w; \
-	sloc+=1; ch_size += 3; if(orgactive) orgaddr += 1; \
-	dsp_written_data_in_current_org=1;}
+	sloc+=1; ch_size += 3; if (orgactive) orgaddr += 1; \
+	dsp_written_data_in_current_org = 1;}
 
 // This macro expects to get an array of uint8_ts with the hi bits in a[0] and
 // the low bits in a[11] (Big Endian).

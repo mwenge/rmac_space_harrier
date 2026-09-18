@@ -337,9 +337,9 @@ static void ProcessFile(int fd, char *fname)
 }
 
 extern int reg68base[53];
-extern int reg68tab[222];
-extern int reg68check[222];
-extern int reg68accept[222];
+extern int reg68tab[228];
+extern int reg68check[228];
+extern int reg68accept[228];
 
 //
 // Process command line arguments and do an assembly
@@ -776,8 +776,10 @@ int Process(int argc, char ** argv)
 		currentorg += 2;
 	}
 
-	// This looks like an awful kludge...  !!! FIX !!!
-	if (temp_section & (M56001P | M56001X | M56001Y))
+	// On 56001 there are some cases where we might have deposited
+	// bytes (for example `dc`) and we might have not updated the
+	// state of the final .org, so now's the chance to do it.
+	if (temp_section == M56001P || temp_section == M56001X || temp_section == M56001Y || temp_section == M56001L)
 	{
 		SwitchSection(temp_section);
 
