@@ -889,6 +889,10 @@ int dsp_amode(int maxea)
 //
 static inline int SDreg(int reg)
 {
+	// TODO it's probably a good idea to renumber
+	// the registers in 56kregs.tab and reduce this mess
+	if (reg >= REG56_M0 || (reg >= REG56_SP && reg <= REG56_CCR))
+		return -1;
 	if (reg >= REG56_X0 && reg <= REG56_N7)
 		return reg & 0xFF;
 	else if (reg >= REG56_A0 && reg <= REG56_A2)
@@ -1334,6 +1338,7 @@ x_check_immed:
 									// Yup, we're good to go - 'X:aa,D' it is
 									tok++;
 									immreg = SDreg(*tok++);
+									if (immreg == -1) return error("invalid S or D register");
 									inst = inst | (uint32_t)dspImmedEXVAL;
 									inst |= ((immreg & 0x18) << (12 - 3)) + ((immreg & 7) << 8);
 									inst |= 1 << 7; // W
@@ -1371,6 +1376,7 @@ x_check_immed:
 						if ((*tok >= REG56_X0 && *tok <= REG56_N7) || (*tok >= REG56_R0 && *tok <= REG56_R7) || (*tok >= REG56_A0 && *tok <= REG56_A2))
 						{
 							D1 = SDreg(*tok++);
+							if (D1 == -1) return error("invalid S or D register");
 
 							if (*tok == EOL)
 							{
@@ -1390,6 +1396,7 @@ x_check_immed:
 								if (*tok == REG56_A || *tok == REG56_B)
 								{
 									S2 = SDreg(*tok++);
+									if (S2 == -1) return error("invalid S or D register");
 
 									if (*tok++ != ',')
 										return error("unrecognised X:R parallel move syntax: expected comma after X:ea,D1 S2");
@@ -1397,6 +1404,7 @@ x_check_immed:
 									if (*tok == REG56_Y0 || *tok == REG56_Y1)
 									{
 										D2 = SDreg(*tok++);
+										if (D2 == -1) return error("invalid S or D register");
 
 										if (*tok != EOL)
 											return error("unrecognised X:R parallel move syntax: expected EOL after X:ea,D1 S2,D2");
@@ -1496,6 +1504,7 @@ x_gotea1:
 			{
 				//'X:ea,D'
 				D1 = SDreg(*tok++);
+				if (D1 == -1) return error("invalid S or D register");
 
 				inst = inst | 0b01000000 | (1 << 7);
 				inst |= ea1;
@@ -1714,6 +1723,7 @@ static inline LONG parse_y(LONG inst, LONG S1, LONG D1, LONG S2, WORD dest)
 							// Yup, we're good to go - 'Y:aa,D' it is
 							tok++;
 							immreg = SDreg(*tok++);
+							if (immreg == -1) return error("invalid S or D register");
 							inst |= dspImmedEXVAL;
 							inst |= ((immreg & 0x18) << (12 - 3)) + ((immreg & 7) << 8);
 							return inst;
@@ -1741,6 +1751,7 @@ static inline LONG parse_y(LONG inst, LONG S1, LONG D1, LONG S2, WORD dest)
 					if ((*tok >= REG56_X0 && *tok <= REG56_N7) || (*tok >= REG56_R0 && *tok <= REG56_R7) || (*tok >= REG56_A0 && *tok <= REG56_A2))
 					{
 						D1 = SDreg(*tok++);
+						if (D1 == -1) return error("invalid S or D register");
 
 						if (*tok != EOL)
 							return error("unrecognised Y: parallel move syntax: expected EOL after 'Y:ea,D'");
@@ -1761,6 +1772,7 @@ static inline LONG parse_y(LONG inst, LONG S1, LONG D1, LONG S2, WORD dest)
 					if (*tok == REG56_A || *tok == REG56_B || *tok == REG56_Y0 || *tok == REG56_Y1)
 					{
 						D2 = SDreg(*tok++);
+						if (D2 == -1) return error("invalid S or D register");
 						inst |= ea1;
 						inst |= 1 << 7;
 						inst |= (S1 & 1) << 11;
@@ -1873,7 +1885,8 @@ static inline LONG parse_y(LONG inst, LONG S1, LONG D1, LONG S2, WORD dest)
 		{
 			//'Y:ea,D'
 			D1 = SDreg(*tok++);
-			
+			if (D1 == -1) return error("invalid S or D register");
+
 			if (dest && dest == REG56_A && (D1 == 14 || D1 == 0 || D1 == 1 || D1 == 2))
 				return error("illegal R:Y parallel move syntax: cannot have base instruction's destination register to be a and D in 'Y:ea,D' to be a, a0, a1 or a2");
 
@@ -2026,7 +2039,7 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 				// former case we'll just test it to see if it's small enough.
 				// The later - it's the programmer's call so he'd better have
 				// a small address or the fixups will bite him/her in the arse!
-				if (dspImmedEXATTR&DEFINED || force_imm == NUM_FORCE_SHORT)
+				if (dspImmedEXATTR & DEFINED || force_imm == NUM_FORCE_SHORT)
 				{
 					// It's an immediate, so ea is probably an absolute address
 					// (unless it's aa if the immediate is small enough)
@@ -2079,7 +2092,7 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 					if (!((*tok >= REG56_A10 && *(tok + 1) <= REG56_BA) || (*tok >= REG56_A && *tok <= REG56_B)))
 						return error("unrecognised L: parallel move syntax: expected a0, b0, x, y, a, b, ab or ba after 'L:ea/L:aa'");
 
-					if (dspImmedEXVAL < (1 << 6) && (dspImmedEXATTR&DEFINED))
+					if (dspImmedEXVAL < (1 << 6) && (dspImmedEXATTR & DEFINED))
 					{
 						// 'L:aa,D'
 						l_aa:
@@ -2129,7 +2142,7 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 		}
 		else
 		{
-			//It's not an immediate, check for '-(Rn)'
+			// It's not an immediate, check for '-(Rn)'
 			ea1 = checkea(',', L_ERRORS);
 
 			if (ea1 == ERROR)
@@ -2567,6 +2580,7 @@ LONG parmoves(WORD dest, int mnemonic)
 
 		D1 = *tok++;
 		immreg = SDreg(D1);
+		if (immreg == -1) return error("invalid S or D register");
 
 		if (*tok == EOL)
 		{
@@ -2837,6 +2851,19 @@ parse_everything_else:
 		if (*tok++ != ',')
 			return error("Comma expected after 'S')");
 
+		if (*tok != REG56_L)
+		{
+			if (S1 == -1) return error("invalid S or D register");
+		}
+		else
+		{
+			// TODO check if this is needed somewhere else (most likely not)
+			if (L_S1 == REG56_A) S1 = 4;
+			else if (L_S1 == REG56_B) S1 = 5;
+			else if (L_S1 >= REG56_A10 && L_S1 <= REG56_BA) S1 = L_S1 & 7;
+			else return error("invalid S or D register");
+		}
+
 		if (*tok == REG56_X)
 		{
 			// 'S,X:ea' 'S,X:aa' 'S,X:ea S2,D2' 'S1,X:eax Y:eay,D2' 'S1,X:eax S2,Y:eay'
@@ -2874,6 +2901,7 @@ parse_everything_else:
 			// 'S1,D1 Y:ea,D2' 'S1,D1 S2,Y:ea' 'S1,D1 #xxxxxx,D2'
 			// 'Y0,A A,Y:ea' 'Y0,B B,Y:ea'
 			D1 = SDreg(*tok++);
+			if (D1 == -1) return error("invalid S or D register");
 
 			if (*tok == EOL)
 			{
@@ -2895,6 +2923,7 @@ parse_everything_else:
 			{
 				// 'Y0,A A,Y:ea' 'Y0,B B,Y:ea' 'S1,D1 S2,Y:ea'
 				S2 = SDreg(*tok++);
+				if (S2 == -1) return error("invalid S or D register");
 
 				if (S1 == 6 && D1 == 14 && S2 == 14)
 				{
