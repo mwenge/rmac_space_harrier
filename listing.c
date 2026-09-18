@@ -313,13 +313,13 @@ void listeol(void)
 		}
 
 		if (lcursect != M6502)
-        {
-		for(; ch!=NULL; ch=ch->chnext)
 		{
-			if (lsloc >= ch->chloc && lsloc < (ch->chloc + ch->ch_size))
-				break;
+			for (; ch != NULL; ch = ch->chnext)
+			{
+				if (lsloc >= ch->chloc && lsloc < (ch->chloc + ch->ch_size))
+					break;
+			}
 		}
-        }
 
 		// Fatal: Can't find chunk holding code
 		if (ch == NULL)
@@ -332,7 +332,14 @@ nochunk:
 		col = DATA_COL;
 		fixcount = 0;
 
-		for(count=sloc-lsloc; count--; col+=2, ++lsloc)
+		count = (sloc - lsloc);
+		if (dsp56001)
+		{
+			p = ch->chptr + (lsloc - ch->chloc) * 3;
+			count *= 3;
+		}
+
+		for(; count--; col+=2, ++lsloc)
 		{
 			if (col >= DATA_END)
 			{
