@@ -45,10 +45,10 @@ int dsp56001;					// Assembling DSP 56001 code
 int list_fd;					// File to write listing to
 int segpadsize;					// Segment padding size
 int endian;						// Host processor endianess (0 = LE, 1 = BE)
-int *regbase;					// Points to current DFA register table (base)
-int *regtab;					// Points to current DFA register table (tab)
-int *regcheck;					// Points to current DFA register table (check)
-int *regaccept;					// Points to current DFA register table (accept)
+short *regbase;					// Points to current DFA register table (base)
+short *regtab;					// Points to current DFA register table (tab)
+short *regcheck;					// Points to current DFA register table (check)
+short *regaccept;					// Points to current DFA register table (accept)
 char * objfname;				// Object filename pointer
 char * firstfname;				// First source filename
 char * cmdlnexec;				// Executable name, pointer to ARGV[0]
@@ -335,11 +335,6 @@ static void ProcessFile(int fd, char *fname)
 	include(fd, dbgname);
 	Assemble();
 }
-
-extern int reg68base[53];
-extern int reg68tab[228];
-extern int reg68check[228];
-extern int reg68accept[228];
 
 //
 // Process command line arguments and do an assembly

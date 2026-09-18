@@ -347,11 +347,17 @@ extern int activecpu;
 extern int activefpu;
 extern uint32_t org68k_address;
 extern int org68k_active;
-extern int *regbase;
-extern int *regtab;
-extern int *regcheck;
-extern int *regaccept;
+extern short *regbase;
+extern short *regtab;
+extern short *regcheck;
+extern short *regaccept;
 extern uint32_t used_architectures;
+
+// Imported variables
+extern short reg68base[];
+extern short reg68tab[];
+extern short reg68check[];
+extern short reg68accept[];
 
 // Exported functions
 void strtoupper(char * s);

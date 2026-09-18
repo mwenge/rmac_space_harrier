@@ -6,7 +6,7 @@
 
 STD := c99
 
-GCC_ROOT = browncc11.1
+GCC_ROOT = /c/svn/browncc11.1
 RM = /bin/rm -f
 CC = $(GCC_ROOT)/bin/m68k-atarisuperbrown-elf-gcc.exe
 LIBPATH=$(GCC_ROOT)/lib

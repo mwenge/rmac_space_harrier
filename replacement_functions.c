@@ -53,10 +53,10 @@ char *strdup(const char *str)
 	char *buf = malloc(len);
 
 	if (buf)
-    {
+	{
 		memset(buf, 0, len);
 		memcpy(buf, str, len - 1);
-    }
+	}
 	return buf;
 }
 #endif

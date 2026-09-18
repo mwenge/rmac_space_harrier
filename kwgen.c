@@ -315,7 +315,7 @@ void dumptab(char * tabname, char * tabprefix, int * table, int tabsize)
 {
 	int i, j;
 
-	printf("\nint %s%s[%d] = {\n", tabprefix, tabname, tabsize);
+	printf("\nshort %s%s[%d] = {\n", tabprefix, tabname, tabsize);
 
 	for(i=j=0; i<tabsize; ++i)
 	{

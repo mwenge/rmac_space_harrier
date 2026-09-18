@@ -782,7 +782,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 		}
 	}
 
-	return error("internal assembler error: Please report this error message: 'reached the end of dsp_parmode' with the line of code that caused it. Thanks, and sorry for the inconvenience");   // Something bad happened
+	return error("internal assembler error: reached the end of dsp_parmode");   // Something bad happened
 }
 
 
@@ -880,7 +880,7 @@ int dsp_amode(int maxea)
 		return error(extra_stuff);
 	}
 
-	return error("internal assembler error: Please report this error message: 'reached the end of dsp_amode' with the line of code that caused it. Thanks, and sorry for the inconvenience");   //Something bad happened
+	return error("internal assembler error: reached the end of dsp_amode");   // Something bad happened
 }
 
 
@@ -897,7 +897,7 @@ static inline int SDreg(int reg)
 		return reg & 0xFF;
 	else if (reg >= REG56_A0 && reg <= REG56_A2)
 		return (8 >> (reg & 7)) | 8;
-	else //if (reg>=REG56_R0&&reg<=REG56_R7)
+	else
 		return reg - REG56_R0 + 16;
 	// Handy map for the above:
 	// (values are of course taken from keytab)
@@ -2074,15 +2074,11 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 							else
 								S1 &= 7;
 
-							if (ea1 == DSP_EA_ABS)
-								deposit_extra_ea = DEPOSIT_EXTRA_WORD;
-
 							inst |= 0b0100000001110000;
 							inst |= ((S1 & 0x4) << (11 - 2)) + ((S1 & 3) << 8);
 							inst |= ea1;
 							return inst;
 						}
-
 					}
 
 					if (*tok++ != ',')
@@ -2280,7 +2276,7 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 		goto l_check_immed;
 	}
 
-	return error("internal assembler error: Please report this error message: 'reached the end of parse_l' with the line of code that caused it. Thanks, and sorry for the inconvenience");
+	return error("internal assembler error: reached the end of parse_l");
 }
 
 
@@ -2456,7 +2452,7 @@ static inline LONG checkea(const uint32_t termchar, const int strings)
 		return error("Expected R0-R7 in effective addressing mode");
 	}
 
-	return error("internal assembler error: Please report this error message: 'reached the end of checkea' with the line of code that caused it. Thanks, and sorry for the inconvenience");
+	return error("internal assembler error: reached the end of checkea");
 }
 
 
