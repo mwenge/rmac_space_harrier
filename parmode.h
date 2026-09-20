@@ -1261,7 +1261,7 @@ IS_SUPPRESSEDn:
 			// treated as the directive and all is well. Otherwise, we have to catch it
 			// here. It is not the most elegant way to do this, but given the constraints
 			// of the system and the rarity of the situation, it is a good compromise.
-			if (stricmp("dc", string[tok[1]]) == 0)
+			if (STRICMP("dc", string[tok[1]]) == 0)
 			{
 				tok += 2;
 				AMn = CACHES;

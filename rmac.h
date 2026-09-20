@@ -30,6 +30,7 @@
 	#define _PERM_MODE      _S_IREAD|_S_IWRITE
     #define PATH_SEPS       ";"
     #define realpath(_fn, _abs) _fullpath((_abs), (_fn), _MAX_PATH)
+    #define STRICMP         stricmp
 
 	#ifdef _MSC_VER
 		#if _MSC_VER > 1000
@@ -48,8 +49,8 @@
 	// If we're not compiling for Visual Studio let's assume that we're using
 	// some flavour of gcc instead. So let's use the gcc compliant macro
 	// instead. If some weirdo uses something else (I dunno, Intel compiler or
-	// something?) this is probably going to explode spectacularly. Let's wait
-	// for the fireworks!
+	// something?) this is probably going to explode spectacularly. Let's then
+	// sit and wait for the fireworks to go off when this blows up!
 	#define DO_PRAGMA(x) _Pragma (#x)
 	#define WARNING(desc) DO_PRAGMA(message (#desc))
 
@@ -81,6 +82,8 @@
 	#define _OPEN_INC       O_RDONLY
 	#define _PERM_MODE      S_IRUSR|S_IWUSR
     #define PATH_SEPS       ";:"
+    #define STRICMP         strcasecmp
+
 
 	#ifdef __MINGW32__
 	#define off64_t long

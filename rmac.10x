@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <N10X>
 	<Workspace>
-		<IncludeFilter>*.c,*.cc,*.cpp,*.c++,*.cp,*.cxx,*.h,*.hh,*.hpp,*.h++,*.hp,*.hxx,*.inl,*.cs,*.rs,*.java,*.jav,*.js,*.jsc,*.jsx,*.json,*.cls,*.py,*.rpy,*.php,*.php3,*.phl,*.phtml,*.rhtml,*.tpl,*.phps,*.lua,*.html,*.html5,*.htm,*.xml,*.xaml,*.css,*.ssi,*.haml,*.yaml,*.bat,*.wbf,*.wbt,*.txt,*.cmake,*.make,*.makefile,*.mak,*.mk,*.sh,*.bash,*.csv,*.asp,*.pl,*.mac,*.ws,*.vbs,*.perl,*.src,*.rss,*.inc,*.f,*.go,*.prl,*.plx,*.rb,*.lsp,*.lpx,*.ps1,*.command,*.cbl,*.cob,*.qs,*.wxs,*.ph,*.msc,*.glsl,*.hlsl,*.fx,*.vert,*.tesc,*.tese,*.geom,*.frag,*.comp,*.pssl,*.scons,*.cu,*.jai,*.rst,</IncludeFilter>
+		<IncludeFilter>*.c,*.cpp,*.cp,*.bat,*.txt,*.makefile,*.sh,*.jai,*.rst,*.h,</IncludeFilter>
 		<ExcludeFilter></ExcludeFilter>
 		<SyncFiles>true</SyncFiles>
 		<Recursive>false</Recursive>
@@ -10,7 +10,7 @@
 		<IsFolder>false</IsFolder>
 		<UseVisualStudioEnvBat>false</UseVisualStudioEnvBat>
 		<CaptureExeOutput>false</CaptureExeOutput>
-		<AllowAutoErrorUnderlining>true</AllowAutoErrorUnderlining>
+		<AllowAutoErrorUnderlining_v3>true</AllowAutoErrorUnderlining_v3>
 		<Configurations>
 			<Configuration>Debug</Configuration>
 			<Configuration>Release</Configuration>
@@ -58,40 +58,22 @@
 				<Path>6502.c</Path>
 			</File>
 			<File>
-				<Path>6502.h</Path>
-			</File>
-			<File>
 				<Path>68kgen.c</Path>
 			</File>
 			<File>
 				<Path>amode.c</Path>
 			</File>
 			<File>
-				<Path>amode.h</Path>
-			</File>
-			<File>
 				<Path>debug.c</Path>
-			</File>
-			<File>
-				<Path>debug.h</Path>
 			</File>
 			<File>
 				<Path>direct.c</Path>
 			</File>
 			<File>
-				<Path>direct.h</Path>
-			</File>
-			<File>
 				<Path>replacement_functions.c</Path>
 			</File>
 			<File>
-				<Path>replacement_functions.h</Path>
-			</File>
-			<File>
 				<Path>dsp56k.c</Path>
-			</File>
-			<File>
-				<Path>dsp56k.h</Path>
 			</File>
 			<File>
 				<Path>dsp56kgen.c</Path>
@@ -100,19 +82,10 @@
 				<Path>dsp56k_amode.c</Path>
 			</File>
 			<File>
-				<Path>dsp56k_amode.h</Path>
-			</File>
-			<File>
 				<Path>dsp56k_mach.c</Path>
 			</File>
 			<File>
-				<Path>dsp56k_mach.h</Path>
-			</File>
-			<File>
 				<Path>eagen.c</Path>
-			</File>
-			<File>
-				<Path>eagen.h</Path>
 			</File>
 			<File>
 				<Path>eagen0.c</Path>
@@ -121,19 +94,10 @@
 				<Path>error.c</Path>
 			</File>
 			<File>
-				<Path>error.h</Path>
-			</File>
-			<File>
 				<Path>expr.c</Path>
 			</File>
 			<File>
-				<Path>expr.h</Path>
-			</File>
-			<File>
 				<Path>fltpoint.c</Path>
-			</File>
-			<File>
-				<Path>fltpoint.h</Path>
 			</File>
 			<File>
 				<Path>kwgen.c</Path>
@@ -142,19 +106,10 @@
 				<Path>listing.c</Path>
 			</File>
 			<File>
-				<Path>listing.h</Path>
-			</File>
-			<File>
 				<Path>mach.c</Path>
 			</File>
 			<File>
-				<Path>mach.h</Path>
-			</File>
-			<File>
 				<Path>macro.c</Path>
-			</File>
-			<File>
-				<Path>macro.h</Path>
 			</File>
 			<File>
 				<Path>maketabs.bat</Path>
@@ -163,67 +118,43 @@
 				<Path>mark.c</Path>
 			</File>
 			<File>
-				<Path>mark.h</Path>
-			</File>
-			<File>
 				<Path>object.c</Path>
-			</File>
-			<File>
-				<Path>object.h</Path>
 			</File>
 			<File>
 				<Path>op.c</Path>
 			</File>
 			<File>
-				<Path>op.h</Path>
-			</File>
-			<File>
-				<Path>parmode.h</Path>
-			</File>
-			<File>
 				<Path>procln.c</Path>
-			</File>
-			<File>
-				<Path>procln.h</Path>
 			</File>
 			<File>
 				<Path>riscasm.c</Path>
 			</File>
 			<File>
-				<Path>riscasm.h</Path>
-			</File>
-			<File>
 				<Path>rmac.c</Path>
-			</File>
-			<File>
-				<Path>rmac.h</Path>
 			</File>
 			<File>
 				<Path>sect.c</Path>
 			</File>
 			<File>
-				<Path>sect.h</Path>
-			</File>
-			<File>
 				<Path>symbol.c</Path>
-			</File>
-			<File>
-				<Path>symbol.h</Path>
 			</File>
 			<File>
 				<Path>token.c</Path>
 			</File>
 			<File>
-				<Path>token.h</Path>
+				<Path>56k_pipeline_build.bat</Path>
 			</File>
 			<File>
-				<Path>version.h</Path>
+				<Path>build.bat</Path>
+			</File>
+			<File>
+				<Path>rmac.rst</Path>
 			</File>
 			<File>
 				<Path>56kregs.h</Path>
 			</File>
 			<File>
-				<Path>56k_pipeline_build.bat</Path>
+				<Path>6502.h</Path>
 			</File>
 			<File>
 				<Path>6502kw.h</Path>
@@ -238,7 +169,16 @@
 				<Path>68ktab.h</Path>
 			</File>
 			<File>
-				<Path>build.bat</Path>
+				<Path>amode.h</Path>
+			</File>
+			<File>
+				<Path>debug.h</Path>
+			</File>
+			<File>
+				<Path>direct.h</Path>
+			</File>
+			<File>
+				<Path>dsp56k.h</Path>
 			</File>
 			<File>
 				<Path>dsp56kkw.h</Path>
@@ -250,16 +190,61 @@
 				<Path>dsp56ktab.h</Path>
 			</File>
 			<File>
+				<Path>dsp56k_amode.h</Path>
+			</File>
+			<File>
+				<Path>dsp56k_mach.h</Path>
+			</File>
+			<File>
+				<Path>eagen.h</Path>
+			</File>
+			<File>
+				<Path>error.h</Path>
+			</File>
+			<File>
+				<Path>expr.h</Path>
+			</File>
+			<File>
+				<Path>fltpoint.h</Path>
+			</File>
+			<File>
 				<Path>kwtab.h</Path>
 			</File>
 			<File>
-				<Path>makefile.mac</Path>
+				<Path>listing.h</Path>
+			</File>
+			<File>
+				<Path>mach.h</Path>
+			</File>
+			<File>
+				<Path>macro.h</Path>
+			</File>
+			<File>
+				<Path>mark.h</Path>
 			</File>
 			<File>
 				<Path>mntab.h</Path>
 			</File>
 			<File>
+				<Path>object.h</Path>
+			</File>
+			<File>
+				<Path>op.h</Path>
+			</File>
+			<File>
 				<Path>opkw.h</Path>
+			</File>
+			<File>
+				<Path>parmode.h</Path>
+			</File>
+			<File>
+				<Path>procln.h</Path>
+			</File>
+			<File>
+				<Path>replacement_functions.h</Path>
+			</File>
+			<File>
+				<Path>riscasm.h</Path>
 			</File>
 			<File>
 				<Path>risckw.h</Path>
@@ -268,10 +253,22 @@
 				<Path>riscregs.h</Path>
 			</File>
 			<File>
+				<Path>rmac.h</Path>
+			</File>
+			<File>
+				<Path>sect.h</Path>
+			</File>
+			<File>
+				<Path>symbol.h</Path>
+			</File>
+			<File>
+				<Path>token.h</Path>
+			</File>
+			<File>
 				<Path>unarytab.h</Path>
 			</File>
 			<File>
-				<Path>rmac.rst</Path>
+				<Path>version.h</Path>
 			</File>
 		</Children>
 	</Workspace>
