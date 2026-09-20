@@ -242,7 +242,27 @@ int dsp_immmovec(LONG inst)
 	case 4:
 	case 5:
 	case 6:
-	case 7:      inst |= dsp_a1reg; break; // M0-M7
+	case 7:      // M0-M7
+	{
+		if ((int32_t)dsp_a0reg < 0)
+		{
+			warn("impossible to determine if negative value is 8 or 16 bits, assuming 16");
+			inst = 0b000001010100000000100000 | (1<<15) | (0b110100<<8) | (0<<6) | dsp_a1reg;
+			D_dsp(inst);
+			if (dsp_a0exattr & DEFINED)
+			{
+				D_dsp(dsp_a0reg);	// Saved in dsp_parmode()
+			}
+			else
+			{
+				AddFixup(FU_DSPIMM24, sloc, dsp_a0expr);
+				D_dsp(0);
+			}
+			return OK;
+		}
+		inst |= dsp_a1reg;
+		break;
+	}
 	case REG56_SR:  inst |= 25; break;
 	case REG56_OMR: inst |= 26; break;
 	case REG56_SP:  inst |= 27; break;
@@ -250,7 +270,7 @@ int dsp_immmovec(LONG inst)
 	case REG56_SSL: inst |= 29; break;
 	case REG56_LA:  inst |= 30; break;
 	case REG56_LC:  inst |= 31; break;
-	default: return error("invalid destination register (only m0-m7, SR, OMR, SP, SSH, SSL, LA, LC allowed");
+	default: return error("invalid destination register (only M0-M7, SR, OMR, SP, SSH, SSL, LA, LC allowed");
 	}
 
 	if (dsp_a0exattr & DEFINED)

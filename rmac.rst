@@ -4,8 +4,8 @@ RMAC
 =====================
 Reference Manual
 ================
-version 2.6.10
-==============
+version 2.7.0
+=============
 
 © and notes
 ===========
@@ -2113,6 +2113,19 @@ Atari Falcon XBIOS) and *.p56* (binary equivalent of *.lod*)
   manual.
 - In **L:** section a dc value cannot be 12 hex digits like Motorola's assmebler.
   Instead, the value needs to be split into two parts separated by **:**.
+- Motorola's assembler takes a few liberties with 8, 16 and 24bit constants.
+  rmac tries to balance between compatibility and deviating from Motorola's
+  assembler in a few cases where it makes more sense to do the sensible thing
+  for the user (staying true to the "creature comfort" premise). Specifically:
+  - Moving constants to address registers (Rn, Mn, Nn) will be 16-bit by
+    default. Motorola's assembler will opportunisticly try to use the 8-bit
+    variant, which is very rarely what the user expects. A warning will be
+    displayed in such cases, which can be silenced by the use of **>** and **<**
+    operators.
+  - In general, it is not easy to determine the reasoning behind a negative
+    constant. *#-1* might imply an 8bit immediate, or a 16/24 bit one. In
+    these cases rmac will warn about the ambiguity and try to do the
+    sensible thing (again, the use of **>** and **<** removes the ambiguity).
 
 `6502 Support`_
 ===============

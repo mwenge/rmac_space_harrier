@@ -66,6 +66,7 @@ SYM * dspaaESYM;				// External symbol involved in expr
 
 LONG dsp_a0perspace;			// Peripheral space (X, Y - used in movep)
 LONG dsp_a1perspace;			// Peripheral space (X, Y - used in movep)
+LONG dsp_untracated_immediate;	// Used to pass information between dsp_parmode and dsp_immmovec
 
 int dsp_k;						// Multiplications sign
 
@@ -208,6 +209,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 		{
 			if ((int32_t)*AnEXVAL < 0x100 && (int32_t)*AnEXVAL >= -0x100)
 			{
+				dsp_untracated_immediate = *AnEXVAL;	// movec might need it (dsp_immmovec)
 				*AnEXVAL &= 0xFF;
 				*am = M_DSPIM8;
 			}
@@ -2614,11 +2616,16 @@ LONG parmoves(WORD dest, int mnemonic)
 
 					if (force_imm == NUM_FORCE_SHORT)
 					{
-						if (dspImmedEXVAL < 0xFF && (int32_t)dspImmedEXVAL > -0x100)
+						if (dspImmedEXVAL + 0x100 < 0x200)
 						{
+							if (immreg >= 24 && immreg <= 31 && (int32_t)dspImmedEXVAL < 0)
+							{
+								warn("writing a negative 8 bit immediate into a N register");
+							}
+
 							// '#xx,D'
 							// value fits in 8 bits - immediate move
-							inst = 0b0010000000000000 + (immreg << 8) + (uint32_t)dspImmedEXVAL;
+							inst = 0b0010000000000000 + (immreg << 8) + (uint8_t)dspImmedEXVAL;
 							return inst;
 						}
 						else
@@ -2651,6 +2658,11 @@ deposit_immediate_long_with_register:
 
 					if (dspImmedEXVAL + 0x100 < 0x200)
 					{
+						if ((int32_t)dspImmedEXVAL < 0 && ((D1 >= REG56_N0 && D1 <= REG56_N7) || (D1 >= REG56_R0 && D1 <= REG56_R7)))
+						{
+							warn("impossible to determine if negative value is 8 or 16 bits, assuming 16");
+							goto deposit_immediate_long_with_register;
+						}
 						// value fits in 8 bits - immediate move
 deposit_immediate_short_with_register:
 						inst = 0b0010000000000000 + (immreg << 8) | (uint8_t)dspImmedEXVAL;
