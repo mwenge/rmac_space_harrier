@@ -201,6 +201,9 @@
 #define FNSIZ        128		// Maximum size of a filename
 #define OK           0			// OK return
 #define DEBUG        if (debug)	// Debug conditional
+#ifdef __ATARI_ST__
+#define DEBUG
+#endif
 #define MAXARGV      100		// Maximum number of commandline args
 #define STDOUT       1			// Standard output
 #define ERROUT       2			// Error output

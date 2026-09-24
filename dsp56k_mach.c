@@ -1325,7 +1325,7 @@ int dsp_movep_ea(LONG inst)
 			// One way to deal with this (for example X:ea,X:pp / X:pp,X:ea
 			// aliasing would be to check number ranges and see which one is
 			// negative. ...unless one of the two isn't known during this phase
-			return error("internal assembler error: could not deduce movep syntax");
+			interror(16); // could not deduce movep syntax
 
 		if (dsp_a0exattr & DEFINED)
 		{
@@ -1361,7 +1361,7 @@ int dsp_movep_ea(LONG inst)
 
 		if (perspace == -1)
 			// You have got to be shitting me (twice)...
-			return error("internal assembler error: could not deduce movep syntax");
+			interror(17); // could not deduce movep syntax
 	}
 
 	inst |= reg | (ea << 8) | perspace;       // reg contains memory space

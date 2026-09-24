@@ -624,7 +624,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 			return ERROR;
 
 		// TODO: add absolute address checks
-		return error("internal assembler error: parmode checking for '(' and '-' does not have absolute address checks yet!");
+		interror(10); // parmode checking for '(' and '-' does not have absolute address checks yet!
 	}
 	else if (*tok == REG56_P && *(tok + 1) == ':')
 	{
@@ -784,7 +784,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 		}
 	}
 
-	return error("internal assembler error: reached the end of dsp_parmode");   // Something bad happened
+	interror(11); // reached the end of dsp_parmode
 }
 
 
@@ -882,7 +882,7 @@ int dsp_amode(int maxea)
 		return error(extra_stuff);
 	}
 
-	return error("internal assembler error: reached the end of dsp_amode");   // Something bad happened
+	interror(12); // reached the end of dsp_amode
 }
 
 
@@ -2278,7 +2278,7 @@ static inline LONG parse_l(const int W, LONG inst, LONG S1)
 		goto l_check_immed;
 	}
 
-	return error("internal assembler error: reached the end of parse_l");
+	interror(13); // reached the end of parse_l
 }
 
 
@@ -2454,7 +2454,7 @@ static inline LONG checkea(const uint32_t termchar, const int strings)
 		return error("Expected R0-R7 in effective addressing mode");
 	}
 
-	return error("internal assembler error: reached the end of checkea");
+	interror(14); // reached the end of checkea
 }
 
 
@@ -2745,7 +2745,7 @@ deposit_immediate_short_with_register:
 							}
 						}
 
-						return error("internal assembler error: we haven't implemented floating point constants in parallel mode parser yet!");
+						interror(15); // we haven't implemented floating point constants in parallel mode parser yet
 					}
 
 					// If we reach here we either have NUM_FORCE_LONG or nothing, so we might as well store a long.

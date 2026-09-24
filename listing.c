@@ -307,12 +307,9 @@ void listeol(void)
 		// in those cases so the check below fails, producing an interror(6).
 		// There's some not-that-great stuff in chcheck(), so perhaps the
 		// whole system should be given a run over at some point...
-		if (dsp56001 && ch->chloc == 0)
-		{
-			ch->chloc = sect[lcursect].sloc-1;
-		}
+		short dsp_not_first_line_of_section = (dsp56001 && ch->chloc != 0);
 
-		if (lcursect != M6502)
+		if (lcursect != M6502 && dsp_not_first_line_of_section)
 		{
 			for (; ch != NULL; ch = ch->chnext)
 			{
@@ -324,7 +321,7 @@ void listeol(void)
 		// Fatal: Can't find chunk holding code
 		if (ch == NULL)
 		{
-nochunk:
+		nochunk:
 			interror(6);	// Can't find generated code in section
 		}
 
@@ -335,8 +332,16 @@ nochunk:
 		count = (sloc - lsloc);
 		if (dsp56001)
 		{
-			p = ch->chptr + (lsloc - ch->chloc) * 3;
-			count *= 3;
+			if (ch->chloc == 0)
+			{
+				p = ch->chptr;
+				count *= 3;
+			}
+			else
+			{
+				p = ch->chptr + (lsloc - ch->chloc) * 3;
+				count *= 3;
+			}
 		}
 
 		for(; count--; col+=2, ++lsloc)
@@ -353,6 +358,7 @@ nochunk:
 			}
 
 			if (lcursect != M6502 &&
+					dsp_not_first_line_of_section &&
                     lsloc >= (ch->chloc + ch->ch_size))
 			{
 				if ((ch = ch->chnext) == NULL)

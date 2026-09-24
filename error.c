@@ -124,7 +124,7 @@ int error(const char * text, ...)
 			}
 			// Check for file # record not found (this should never happen either)
 			if (fr == NULL)
-				interror(8);
+				interror(9);
 
 			filename = fr->frec_name;
 
