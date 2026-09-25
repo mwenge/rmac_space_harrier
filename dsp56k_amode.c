@@ -2616,7 +2616,21 @@ LONG parmoves(WORD dest, int mnemonic)
 
 					if (force_imm == NUM_FORCE_SHORT)
 					{
-						if (dspImmedEXVAL + 0x100 < 0x200)
+						// The following probably seems a bit odd, and it is!
+						// One can read this as "we treat everything from -127 to +255
+						// as short 8-bit". Why not -255 to +255 instead?
+						// It all has to do with sign and how it's interpreted.
+						// 0 to +255 is easy enough to reason with, the number simply
+						// fits to 8 bits and therefore can be encoded as such.
+						// For negatives it's slightly more weird. -1 in 8 bits is
+						// 255 or $ffffff in 24 bits, -2 in 8 bits is 254 or $fffffe
+						// etc. -128 is $80 or $ffff80, but -129 is $7f in 8 bits or $ffff7f.
+						// The problem is that -129 is no longer a 8-bit number due
+						// to this clash, and we can't represent it properly as such.
+						// Therefore, the range we can fit to 8 bits is -127 to +255.
+						// (there are lots of other small corner cases skipped here,
+						// one has to do their own research or trust this decision)
+						if (dspImmedEXVAL + 0x80 < 0x180)
 						{
 							if (immreg >= 24 && immreg <= 31 && (int32_t)dspImmedEXVAL < 0)
 							{
@@ -2656,7 +2670,8 @@ deposit_immediate_long_with_register:
 						return inst;
 					}
 
-					if (dspImmedEXVAL + 0x100 < 0x200)
+					// See comment above if wondering about this range of numbers.
+					if (dspImmedEXVAL + 0x80 < 0x180)
 					{
 						if ((int32_t)dspImmedEXVAL < 0 && ((D1 >= REG56_N0 && D1 <= REG56_N7) || (D1 >= REG56_R0 && D1 <= REG56_R7)))
 						{
