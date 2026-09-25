@@ -244,14 +244,14 @@ int dsp_immmovec(LONG inst)
 	case 6:
 	case 7:      // M0-M7
 	{
-		if ((int32_t)dsp_a0reg < 0)
+		if ((int32_t)dsp_untrurncated_immediate < 0)
 		{
 			warn("impossible to determine if negative value is 8 or 16 bits, assuming 16");
 			inst = 0b000001010100000000100000 | (1<<15) | (0b110100<<8) | (0<<6) | dsp_a1reg;
 			D_dsp(inst);
 			if (dsp_a0exattr & DEFINED)
 			{
-				D_dsp(dsp_a0reg);	// Saved in dsp_parmode()
+				D_dsp(dsp_untrurncated_immediate);	// Saved in dsp_parmode()
 			}
 			else
 			{

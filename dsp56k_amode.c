@@ -66,7 +66,7 @@ SYM * dspaaESYM;				// External symbol involved in expr
 
 LONG dsp_a0perspace;			// Peripheral space (X, Y - used in movep)
 LONG dsp_a1perspace;			// Peripheral space (X, Y - used in movep)
-LONG dsp_untracated_immediate;	// Used to pass information between dsp_parmode and dsp_immmovec
+LONG dsp_untrurncated_immediate;// Used to pass information between dsp_parmode and dsp_immmovec
 
 int dsp_k;						// Multiplications sign
 
@@ -209,7 +209,7 @@ static inline int dsp_parmode(int *am, int *areg, TOKEN * AnEXPR, uint64_t * AnE
 		{
 			if ((int32_t)*AnEXVAL < 0x100 && (int32_t)*AnEXVAL >= -0x100)
 			{
-				dsp_untracated_immediate = *AnEXVAL;	// movec might need it (dsp_immmovec)
+				dsp_untrurncated_immediate = *AnEXVAL;	// movec might need it (dsp_immmovec)
 				*AnEXVAL &= 0xFF;
 				*am = M_DSPIM8;
 			}
