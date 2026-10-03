@@ -2117,6 +2117,7 @@ Atari Falcon XBIOS) and *.p56* (binary equivalent of *.lod*)
   rmac tries to balance between compatibility and deviating from Motorola's
   assembler in a few cases where it makes more sense to do the sensible thing
   for the user (staying true to the "creature comfort" premise). Specifically:
+
   - Moving constants to address registers (Rn, Mn, Nn) will be 16-bit by
     default. Motorola's assembler will opportunisticly try to use the 8-bit
     variant, which is very rarely what the user expects. A warning will be
