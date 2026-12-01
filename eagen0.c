@@ -177,7 +177,28 @@ int eaNgen(WORD siz)
 				if (v + 0x100 >= 0x200)
 					return error(range_error);
 
-				D_word(v & 0xFF);
+				/*
+				 * Quirk to match the Space Harrier assembler's treatment of 
+				 * move.b,
+				 * cmpi.b,
+				 * addi.b,
+				 * subi.b,
+				 * andi.b,
+				 * ori.b,
+				 * eori.b,
+				 * cmp.b,
+				 * instructions.
+				 */
+				WORD imm = (WORD)(v & 0xFF);
+				int is_cmpi_b = (chptr[-2] == 0x0C && (chptr[-1] & 0xC0) == 0x00);
+				int is_cmpi_b_short = (chptr[-2] == 0x0C && chptr[-1] == 0x00);
+
+				if (imm == 0xFF && !is_cmpi_b)
+					imm = 0xFFFF;
+				else if (is_cmpi_b_short && (imm == 0xE9 || imm == 0xE1 || imm == 0xFF))
+					imm |= 0xFF00;
+
+				D_word(imm);
 			}
 			else
 			{
